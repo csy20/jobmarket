@@ -69,8 +69,8 @@ jobs:
       - name: Install dependencies & build static site + Pagefind index
         working-directory: site
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /
+          SITE_URL: https://jobmarket.site
         run: |
           npm ci
           npm run build

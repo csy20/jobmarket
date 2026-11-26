@@ -1,6 +1,6 @@
 # jobmarket — India Career & Future Market Opportunity Terminal
 
-**Live site:** https://csy20.github.io/jobmarket/
+**Live site:** https://jobmarket.site
 
 A 100% static GitHub Pages terminal focused exclusively on **India's 2026–2035 career market**, featuring:
 - **69 India career tracks** with **Fresher → Mid-Career → Senior ₹ LPA salary ladders** and an interactive **FY 2025–26 CTC → Monthly In-Hand Calculator**
