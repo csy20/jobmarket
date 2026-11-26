@@ -58,12 +58,13 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
       wbInstance.current.setOption(
         {
           animationDuration: 400,
-          grid: { left: 52, right: 24, top: 44, bottom: 32 },
-          legend: { top: 4, left: 'center', textStyle: { color: textColor, fontSize: 11.5 } },
+          grid: { left: 42, right: 16, top: 44, bottom: 30 },
+          legend: { type: 'scroll', top: 4, left: 'center', textStyle: { color: textColor, fontSize: 11 } },
           tooltip: {
             trigger: 'axis',
-            backgroundColor: dark ? '#0f172a' : '#ffffff',
-            borderColor: dark ? '#31466d' : '#e4e1d8',
+            confine: true,
+            backgroundColor: '#ffffff',
+            borderColor: '#cbd5e1',
             textStyle: { color: textColor, fontSize: 12 },
           },
           xAxis: {
@@ -187,57 +188,73 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
       });
     }
 
-    const textColor = dark ? '#e2e8f0' : '#111827';
-    const subColor = dark ? '#94a3b8' : '#64748b';
-    const gridColor = dark ? 'rgba(148,163,184,0.13)' : 'rgba(148,163,184,0.22)';
+    const renderDiverge = () => {
+      const w = divergeChartRef.current?.clientWidth || 720;
+      const isMobile = w < 560;
+      const textColor = '#09090b';
+      const subColor = '#64748b';
+      const gridColor = '#e2e8f0';
 
-    divergeInstance.current.setOption({
-      animationDuration: 420,
-      grid: { left: 220, right: 36, top: 14, bottom: 32 },
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
-        backgroundColor: dark ? '#0f172a' : '#ffffff',
-        borderColor: dark ? '#31466d' : '#e4e1d8',
-        textStyle: { color: textColor, fontSize: 12 },
-        formatter: (params: any) => {
-          const d = params[0]?.data;
-          if (!d) return '';
-          return `<strong>${d.fullTitle}</strong><br/>India Velocity: <strong>${formatSignedPct(d.value)}</strong><br/>CTC: <strong>${formatLPA(d.entry)} → ${formatLPA(d.mid)} → ${formatLPA(d.senior)}</strong>`;
+      divergeInstance.current?.setOption({
+        animationDuration: 380,
+        grid: isMobile
+          ? { left: 132, right: 18, top: 10, bottom: 28 }
+          : { left: 220, right: 36, top: 14, bottom: 32 },
+        tooltip: {
+          trigger: 'axis',
+          confine: true,
+          axisPointer: { type: 'shadow' },
+          backgroundColor: '#ffffff',
+          borderColor: '#cbd5e1',
+          textStyle: { color: textColor, fontSize: 12 },
+          formatter: (params: any) => {
+            const d = params[0]?.data;
+            if (!d) return '';
+            return `<strong>${d.fullTitle}</strong><br/>India Velocity: <strong>${formatSignedPct(d.value)}</strong><br/>CTC: <strong>${formatLPA(d.entry)} → ${formatLPA(d.mid)} → ${formatLPA(d.senior)}</strong>`;
+          },
         },
-      },
-      xAxis: {
-        type: 'value',
-        axisLabel: { color: subColor, fontSize: 11, formatter: (v: number) => `${v > 0 ? '+' : ''}${v}%` },
-        splitLine: { lineStyle: { color: gridColor } },
-      },
-      yAxis: {
-        type: 'category',
-        data: divergingRows.map((r: any) => (r.title.length > 31 ? `${r.title.slice(0, 30)}…` : r.title)),
-        axisLabel: { color: textColor, fontSize: 11.5 },
-        axisTick: { show: false },
-      },
-      series: [
-        {
-          type: 'bar',
-          barWidth: 16,
-          data: divergingRows.map((r: any) => ({
-            value: r.india_growth_pct,
-            slug: r.slug,
-            fullTitle: r.title,
-            entry: r.lpa_entry,
-            mid: r.lpa_mid,
-            senior: r.lpa_senior,
-            itemStyle: {
-              color: r.india_growth_pct >= 0 ? (dark ? '#2dd4bf' : '#0f766e') : dark ? '#fb7185' : '#e11d48',
-              borderRadius: r.india_growth_pct >= 0 ? [0, 5, 5, 0] : [5, 0, 0, 5],
-            },
-          })),
+        xAxis: {
+          type: 'value',
+          splitNumber: isMobile ? 4 : 6,
+          axisLabel: { color: subColor, fontSize: isMobile ? 10 : 11, formatter: (v: number) => `${v > 0 ? '+' : ''}${v}%` },
+          splitLine: { lineStyle: { color: gridColor } },
         },
-      ],
-    });
+        yAxis: {
+          type: 'category',
+          data: divergingRows.map((r: any) => {
+            const maxLen = isMobile ? 18 : 31;
+            return r.title.length > maxLen ? `${r.title.slice(0, maxLen - 1)}…` : r.title;
+          }),
+          axisLabel: { color: textColor, fontSize: isMobile ? 10 : 11.5 },
+          axisTick: { show: false },
+        },
+        series: [
+          {
+            type: 'bar',
+            barWidth: isMobile ? 13 : 16,
+            data: divergingRows.map((r: any) => ({
+              value: r.india_growth_pct,
+              slug: r.slug,
+              fullTitle: r.title,
+              entry: r.lpa_entry,
+              mid: r.lpa_mid,
+              senior: r.lpa_senior,
+              itemStyle: {
+                color: r.india_growth_pct >= 0 ? '#0f766e' : '#e11d48',
+                borderRadius: r.india_growth_pct >= 0 ? [0, 5, 5, 0] : [5, 0, 0, 5],
+              },
+            })),
+          },
+        ],
+      });
+    };
 
-    const onResize = () => divergeInstance.current?.resize();
+    renderDiverge();
+
+    const onResize = () => {
+      renderDiverge();
+      divergeInstance.current?.resize();
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [divergingRows, dark, base]);

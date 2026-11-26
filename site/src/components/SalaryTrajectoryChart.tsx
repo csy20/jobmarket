@@ -52,18 +52,20 @@ export default function SalaryTrajectoryChart({ title, entry, mid, senior, contr
 
     instance.current.setOption({
       animationDuration: 420,
-      grid: { left: 48, right: 20, top: 38, bottom: 28 },
+      grid: { left: 42, right: 14, top: 40, bottom: 28 },
       legend: {
+        type: 'scroll',
         top: 2,
         left: 'left',
-        textStyle: { color: subColor, fontSize: 11 },
-        itemWidth: 14,
+        textStyle: { color: subColor, fontSize: 10.5 },
+        itemWidth: 12,
         itemHeight: 8,
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: dark ? '#0f172a' : '#ffffff',
-        borderColor: dark ? '#31466d' : '#e4e1d8',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#cbd5e1',
         textStyle: { color: textColor, fontSize: 12 },
         formatter: (params: any[]) => {
           if (!params?.length) return '';

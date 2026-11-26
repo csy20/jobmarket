@@ -84,57 +84,71 @@ export default function CareerComparator({ catalog, base }: Props) {
     if (!radarRef.current || !selectedCareers.length) return;
     if (!radarInstance.current) radarInstance.current = ensureEcharts().init(radarRef.current);
 
-    const textColor = dark ? '#e2e8f0' : '#111827';
-    const subColor = dark ? '#94a3b8' : '#64748b';
-    const lineColor = dark ? 'rgba(148,163,184,0.22)' : 'rgba(148,163,184,0.34)';
+    const renderRadar = () => {
+      const w = radarRef.current?.clientWidth || 560;
+      const isMobile = w < 460;
+      const textColor = '#09090b';
+      const subColor = '#64748b';
+      const lineColor = 'rgba(148,163,184,0.34)';
 
-    radarInstance.current.setOption(
-      {
-        legend: { bottom: 0, textStyle: { color: textColor, fontSize: 11.5 } },
-        tooltip: {
-          trigger: 'item',
-          backgroundColor: dark ? '#0f172a' : '#ffffff',
-          borderColor: dark ? '#31466d' : '#e4e1d8',
-          textStyle: { color: textColor, fontSize: 12 },
-        },
-        radar: {
-          radius: '64%',
-          center: ['50%', '45%'],
-          indicator: [
-            { name: 'India Growth', max: 100 },
-            { name: '₹ LPA Pay', max: 100 },
-            { name: 'Hiring Pulse', max: 100 },
-            { name: 'AI Resilience', max: 100 },
-            { name: 'Entry Access', max: 100 },
-          ],
-          axisName: { color: subColor, fontSize: 11.5, fontWeight: 600 },
-          splitLine: { lineStyle: { color: lineColor } },
-          splitArea: { show: false },
-          axisLine: { lineStyle: { color: lineColor } },
-        },
-        series: [
-          {
-            type: 'radar',
-            data: selectedCareers.map((c, idx) => ({
-              name: c.title,
-              value: [
-                c.scores.growth,
-                c.scores.compensation,
-                c.scores.momentum,
-                c.scores.ai_resilience,
-                c.scores.accessibility,
-              ],
-              lineStyle: { width: 2.5, color: LINE_COLORS[idx % LINE_COLORS.length] },
-              itemStyle: { color: LINE_COLORS[idx % LINE_COLORS.length] },
-              areaStyle: { opacity: 0.14, color: LINE_COLORS[idx % LINE_COLORS.length] },
-            })),
+      radarInstance.current?.setOption(
+        {
+          legend: {
+            type: isMobile ? 'scroll' : 'plain',
+            bottom: 0,
+            textStyle: { color: textColor, fontSize: isMobile ? 10.5 : 11.5 },
           },
-        ],
-      },
-      true
-    );
+          tooltip: {
+            trigger: 'item',
+            confine: true,
+            backgroundColor: '#ffffff',
+            borderColor: '#cbd5e1',
+            textStyle: { color: textColor, fontSize: 12 },
+          },
+          radar: {
+            radius: isMobile ? '48%' : '64%',
+            center: ['50%', isMobile ? '44%' : '45%'],
+            indicator: [
+              { name: isMobile ? 'Growth' : 'India Growth', max: 100 },
+              { name: '₹ LPA Pay', max: 100 },
+              { name: isMobile ? 'Pulse' : 'Hiring Pulse', max: 100 },
+              { name: isMobile ? 'AI Safe' : 'AI Resilience', max: 100 },
+              { name: isMobile ? 'Access' : 'Entry Access', max: 100 },
+            ],
+            axisName: { color: subColor, fontSize: isMobile ? 10 : 11.5, fontWeight: 600 },
+            splitLine: { lineStyle: { color: lineColor } },
+            splitArea: { show: false },
+            axisLine: { lineStyle: { color: lineColor } },
+          },
+          series: [
+            {
+              type: 'radar',
+              data: selectedCareers.map((c, idx) => ({
+                name: c.title,
+                value: [
+                  c.scores.growth,
+                  c.scores.compensation,
+                  c.scores.momentum,
+                  c.scores.ai_resilience,
+                  c.scores.accessibility,
+                ],
+                lineStyle: { width: 2.5, color: LINE_COLORS[idx % LINE_COLORS.length] },
+                itemStyle: { color: LINE_COLORS[idx % LINE_COLORS.length] },
+                areaStyle: { opacity: 0.14, color: LINE_COLORS[idx % LINE_COLORS.length] },
+              })),
+            },
+          ],
+        },
+        true
+      );
+    };
 
-    const onResize = () => radarInstance.current?.resize();
+    renderRadar();
+
+    const onResize = () => {
+      renderRadar();
+      radarInstance.current?.resize();
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [selectedCareers, dark]);

@@ -180,7 +180,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
   const scoredRef = useRef(scoredCatalog);
   scoredRef.current = scoredCatalog;
 
-  // Pure Crisp White Editorial ECharts Quadrant Scatter
+  // Pure Crisp White Editorial ECharts Quadrant Scatter (Desktop + Mobile Adaptive)
   useEffect(() => {
     if (terminalView !== 'matrix') {
       if (chartInstanceRef.current) {
@@ -209,205 +209,242 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
     }
 
     const chart = chartInstanceRef.current;
-    const textColor = '#09090b';
-    const subColor = '#64748b';
-    const gridColor = '#e2e8f0';
-    const bgTooltip = '#ffffff';
-    const borderTooltip = '#cbd5e1';
+    const MOBILE_LANDMARKS = new Set([
+      'genai-llm-engineer',
+      'product-manager-tech',
+      'commercial-airline-pilot',
+      'manual-data-entry-bpo-executive',
+    ]);
 
-    const seriesList = aiCategories.map((cat) => {
-      const dotColor = getAICategoryColor(cat);
-      const points = filtered
-        .filter((c) => c.ai_impact.category === cat)
-        .map((c) => {
-          const pin = LANDMARK_LABELS[c.slug];
-          return {
-            value: [c.india_growth_pct, c.lpa_mid, c.annual_hiring_k, c.dynamicScore],
-            slug: c.slug,
-            title: c.title,
-            sector: c.sector,
-            rank: c.dynamicRank,
-            lpaEntry: c.lpa_entry,
-            lpaMid: c.lpa_mid,
-            lpaSenior: c.lpa_senior,
-            hubs: c.hiring_hubs.slice(0, 3).join(', '),
-            stream: c.education_stream,
-            aiCategory: c.ai_impact.category,
-            label: pin
-              ? {
-                  show: true,
-                  formatter: pin,
-                  position: c.india_growth_pct > 36 ? 'left' : 'top',
-                  distance: 7,
-                  color: '#0f172a',
-                  fontSize: 10.5,
-                  fontWeight: 700,
-                  backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                  borderColor: '#cbd5e1',
-                  borderWidth: 1,
-                  borderRadius: 6,
-                  padding: [3, 6],
-                }
-              : { show: false },
-          };
-        });
+    const renderChart = () => {
+      const w = chartContainerRef.current?.clientWidth || 800;
+      const isMobile = w < 600;
+      const textColor = '#09090b';
+      const subColor = '#64748b';
+      const gridColor = '#e2e8f0';
+      const bgTooltip = '#ffffff';
+      const borderTooltip = '#cbd5e1';
 
-      return {
-        name: cat,
-        type: 'scatter',
-        data: points,
-        labelLayout: { hideOverlap: true },
-        symbolSize: (val: number[]) => {
-          const hiringK = val[2] || 15;
-          return Math.max(13, Math.min(35, Math.sqrt(hiringK) * 2.4 + 9));
-        },
-        itemStyle: {
-          color: dotColor,
-          opacity: 0.88,
-          borderColor: '#ffffff',
-          borderWidth: 2,
-          shadowBlur: 10,
-          shadowColor: 'rgba(15, 23, 42, 0.14)',
-        },
-        emphasis: {
-          scale: 1.32,
-          itemStyle: { opacity: 1, borderColor: '#09090b', borderWidth: 2 },
-        },
-        markArea:
-          cat === 'AI Tailwind'
-            ? {
-                silent: true,
-                data: [
-                  [
-                    {
-                      name: 'BREAKOUT WINNERS',
-                      xAxis: 18,
-                      yAxis: 14,
-                      itemStyle: { color: 'rgba(15, 118, 110, 0.048)' },
-                      label: {
-                        show: true,
-                        position: 'insideTopRight',
-                        distance: 12,
-                        color: 'rgba(15, 118, 110, 0.78)',
-                        fontSize: 10,
-                        fontWeight: 800,
-                      },
-                    },
-                    { xAxis: 50, yAxis: 45 },
-                  ],
-                  [
-                    {
-                      name: 'AUTOMATION WATCHLIST',
-                      xAxis: -35,
-                      yAxis: 0,
-                      itemStyle: { color: 'rgba(225, 29, 72, 0.045)' },
-                      label: {
-                        show: true,
-                        position: 'insideTopLeft',
-                        distance: 12,
-                        color: 'rgba(190, 18, 60, 0.78)',
-                        fontSize: 10,
-                        fontWeight: 800,
-                      },
-                    },
-                    { xAxis: 0, yAxis: 45 },
-                  ],
-                ],
-              }
-            : undefined,
-        markLine:
-          cat === 'AI Tailwind'
-            ? {
-                silent: true,
-                symbol: 'none',
-                lineStyle: { type: 'dashed', color: '#94a3b8', width: 1.1 },
-                label: { color: '#64748b', fontSize: 10, fontWeight: 600 },
-                data: [
-                  { xAxis: 18, label: { formatter: '+18% Velocity', position: 'insideEndTop' } },
-                  { yAxis: 14, label: { formatter: '₹14L Mid', position: 'insideEndTop' } },
-                ],
-              }
-            : undefined,
-      };
-    });
+      const seriesList = aiCategories.map((cat) => {
+        const dotColor = getAICategoryColor(cat);
+        const points = filtered
+          .filter((c) => c.ai_impact.category === cat)
+          .map((c) => {
+            const pin = LANDMARK_LABELS[c.slug];
+            const showPin = Boolean(pin) && (!isMobile || MOBILE_LANDMARKS.has(c.slug));
+            return {
+              value: [c.india_growth_pct, c.lpa_mid, c.annual_hiring_k, c.dynamicScore],
+              slug: c.slug,
+              title: c.title,
+              sector: c.sector,
+              rank: c.dynamicRank,
+              lpaEntry: c.lpa_entry,
+              lpaMid: c.lpa_mid,
+              lpaSenior: c.lpa_senior,
+              hubs: c.hiring_hubs.slice(0, 3).join(', '),
+              stream: c.education_stream,
+              aiCategory: c.ai_impact.category,
+              label: showPin
+                ? {
+                    show: true,
+                    formatter: pin,
+                    position: c.india_growth_pct > 32 ? 'left' : 'top',
+                    distance: isMobile ? 4 : 7,
+                    color: '#0f172a',
+                    fontSize: isMobile ? 9.5 : 10.5,
+                    fontWeight: 700,
+                    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                    borderColor: '#cbd5e1',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    padding: isMobile ? [2, 4] : [3, 6],
+                  }
+                : { show: false },
+            };
+          });
 
-    chart.setOption(
-      {
-        animationDuration: 420,
-        grid: { left: 66, right: 24, top: 64, bottom: 52 },
-        legend: {
-          top: 6,
-          left: 'center',
-          itemGap: 18,
-          textStyle: { color: textColor, fontSize: 11.5, fontWeight: 600 },
-          itemWidth: 10,
-          itemHeight: 10,
-        },
-        tooltip: {
-          trigger: 'item',
-          backgroundColor: bgTooltip,
-          borderColor: borderTooltip,
-          borderWidth: 1,
-          padding: 14,
-          textStyle: { color: textColor, fontSize: 12 },
-          extraCssText: 'box-shadow: 0 16px 36px -12px rgba(15,23,42,0.18); border-radius: 12px;',
-          formatter: (params: any) => {
-            const d = params.data;
-            if (!d) return '';
-            const c = getAICategoryColor(d.aiCategory);
-            return `
-              <div style="min-width:245px;max-width:300px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                  <strong style="font-size:13.5px;color:#09090b;">${d.title}</strong>
-                  <span style="font-family:monospace;font-weight:700;color:${c};">#${d.rank}</span>
-                </div>
-                <div style="font-size:11px;color:${subColor};margin-bottom:8px;">${d.sector} · ${d.aiCategory}</div>
-                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin-bottom:8px;font-size:11.5px;">
-                  <div style="color:${subColor};font-size:10px;margin-bottom:2px;">INDIA CTC LADDER (₹ LPA)</div>
-                  <strong style="font-family:monospace;color:#09090b;">${formatLPA(d.lpaEntry)} → ${formatLPA(d.lpaMid)} → ${formatLPA(d.lpaSenior)}</strong>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;">
-                  <div><span style="color:${subColor};">Score:</span> <strong>${d.value[3]}/100</strong></div>
-                  <div><span style="color:${subColor};">Growth:</span> <strong style="color:${d.value[0] >= 0 ? '#059669' : '#e11d48'};">${formatSignedPct(d.value[0])}</strong></div>
-                  <div><span style="color:${subColor};">Hiring:</span> <strong>${formatHiringK(d.value[2])}/yr</strong></div>
-                  <div><span style="color:${subColor};">Stream:</span> <strong>${d.stream}</strong></div>
-                </div>
-                <div style="margin-top:8px;padding-top:7px;border-top:1px solid #e2e8f0;font-size:10.5px;color:${c};font-weight:700;">
-                  Click bubble to Quick-Inspect &amp; Compare →
-                </div>
-              </div>
-            `;
+        return {
+          name: cat,
+          type: 'scatter',
+          data: points,
+          labelLayout: { hideOverlap: true },
+          symbolSize: (val: number[]) => {
+            const hiringK = val[2] || 15;
+            if (isMobile) {
+              return Math.max(8, Math.min(20, Math.sqrt(hiringK) * 1.45 + 5));
+            }
+            return Math.max(13, Math.min(35, Math.sqrt(hiringK) * 2.4 + 9));
           },
-        },
-        xAxis: {
-          name: 'India 5–10 Year Demand Velocity (%)',
-          nameLocation: 'middle',
-          nameGap: 34,
-          nameTextStyle: { color: subColor, fontSize: 11.5, fontWeight: 600 },
-          type: 'value',
-          min: intent === 'watchlist' ? -32 : -30,
-          max: intent === 'watchlist' ? 5 : 48,
-          axisLabel: { color: subColor, fontSize: 11, formatter: (v: number) => `${v > 0 ? '+' : ''}${v}%` },
-          axisLine: { lineStyle: { color: '#cbd5e1' } },
-          splitLine: { lineStyle: { color: gridColor } },
-        },
-        yAxis: {
-          name: 'Mid-Career CTC (₹ LPA)',
-          nameGap: 16,
-          nameTextStyle: { color: subColor, fontSize: 11.5, fontWeight: 600, align: 'left' },
-          type: 'value',
-          min: 0,
-          max: 42,
-          axisLabel: { color: subColor, fontSize: 11, formatter: (v: number) => `₹${v}L` },
-          axisLine: { lineStyle: { color: '#cbd5e1' } },
-          splitLine: { lineStyle: { color: gridColor } },
-        },
-        series: seriesList,
-      },
-      true
-    );
+          itemStyle: {
+            color: dotColor,
+            opacity: 0.88,
+            borderColor: '#ffffff',
+            borderWidth: isMobile ? 1.5 : 2,
+            shadowBlur: isMobile ? 5 : 10,
+            shadowColor: 'rgba(15, 23, 42, 0.14)',
+          },
+          emphasis: {
+            scale: 1.32,
+            itemStyle: { opacity: 1, borderColor: '#09090b', borderWidth: 2 },
+          },
+          markArea:
+            cat === 'AI Tailwind'
+              ? {
+                  silent: true,
+                  data: [
+                    [
+                      {
+                        name: isMobile ? '' : 'BREAKOUT WINNERS',
+                        xAxis: 18,
+                        yAxis: 14,
+                        itemStyle: { color: 'rgba(15, 118, 110, 0.055)' },
+                        label: {
+                          show: !isMobile,
+                          position: 'insideTopRight',
+                          distance: 12,
+                          color: 'rgba(15, 118, 110, 0.78)',
+                          fontSize: 10,
+                          fontWeight: 800,
+                        },
+                      },
+                      { xAxis: 50, yAxis: 45 },
+                    ],
+                    [
+                      {
+                        name: isMobile ? 'AT RISK' : 'AUTOMATION WATCHLIST',
+                        xAxis: -35,
+                        yAxis: 0,
+                        itemStyle: { color: 'rgba(225, 29, 72, 0.05)' },
+                        label: {
+                          show: true,
+                          position: 'insideTopLeft',
+                          distance: isMobile ? 6 : 12,
+                          color: 'rgba(190, 18, 60, 0.78)',
+                          fontSize: isMobile ? 8.5 : 10,
+                          fontWeight: 800,
+                        },
+                      },
+                      { xAxis: 0, yAxis: 45 },
+                    ],
+                  ],
+                }
+              : undefined,
+          markLine:
+            cat === 'AI Tailwind'
+              ? {
+                  silent: true,
+                  symbol: 'none',
+                  lineStyle: { type: 'dashed', color: '#94a3b8', width: 1.1 },
+                  label: { color: '#64748b', fontSize: isMobile ? 9 : 10, fontWeight: 600 },
+                  data: [
+                    { xAxis: 18, label: { formatter: isMobile ? '+18%' : '+18% Velocity', position: 'insideEndTop' } },
+                    { yAxis: 14, label: { formatter: isMobile ? '₹14L' : '₹14L Mid', position: 'insideEndTop' } },
+                  ],
+                }
+              : undefined,
+        };
+      });
 
-    const handleResize = () => chart.resize();
+      chart.setOption(
+        {
+          animationDuration: 360,
+          grid: isMobile
+            ? { left: 42, right: 14, top: 58, bottom: 44 }
+            : { left: 66, right: 24, top: 64, bottom: 52 },
+          legend: isMobile
+            ? {
+                type: 'scroll',
+                top: 0,
+                left: 0,
+                right: 0,
+                itemGap: 10,
+                itemWidth: 8,
+                itemHeight: 8,
+                pageIconSize: 11,
+                textStyle: { color: textColor, fontSize: 10.5, fontWeight: 600 },
+              }
+            : {
+                top: 6,
+                left: 'center',
+                itemGap: 18,
+                textStyle: { color: textColor, fontSize: 11.5, fontWeight: 600 },
+                itemWidth: 10,
+                itemHeight: 10,
+              },
+          tooltip: {
+            trigger: 'item',
+            confine: true,
+            backgroundColor: bgTooltip,
+            borderColor: borderTooltip,
+            borderWidth: 1,
+            padding: isMobile ? 10 : 14,
+            textStyle: { color: textColor, fontSize: 12 },
+            extraCssText: 'box-shadow: 0 16px 36px -12px rgba(15,23,42,0.18); border-radius: 12px;',
+            formatter: (params: any) => {
+              const d = params.data;
+              if (!d) return '';
+              const c = getAICategoryColor(d.aiCategory);
+              return `
+                <div style="min-width:210px;max-width:270px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                    <strong style="font-size:13px;color:#09090b;">${d.title}</strong>
+                    <span style="font-family:monospace;font-weight:700;color:${c};">#${d.rank}</span>
+                  </div>
+                  <div style="font-size:11px;color:${subColor};margin-bottom:8px;">${d.sector} · ${d.aiCategory}</div>
+                  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin-bottom:8px;font-size:11.5px;">
+                    <div style="color:${subColor};font-size:10px;margin-bottom:2px;">INDIA CTC LADDER (₹ LPA)</div>
+                    <strong style="font-family:monospace;color:#09090b;">${formatLPA(d.lpaEntry)} → ${formatLPA(d.lpaMid)} → ${formatLPA(d.lpaSenior)}</strong>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;">
+                    <div><span style="color:${subColor};">Score:</span> <strong>${d.value[3]}/100</strong></div>
+                    <div><span style="color:${subColor};">Growth:</span> <strong style="color:${d.value[0] >= 0 ? '#059669' : '#e11d48'};">${formatSignedPct(d.value[0])}</strong></div>
+                    <div><span style="color:${subColor};">Hiring:</span> <strong>${formatHiringK(d.value[2])}/yr</strong></div>
+                    <div><span style="color:${subColor};">Stream:</span> <strong>${d.stream}</strong></div>
+                  </div>
+                  <div style="margin-top:8px;padding-top:7px;border-top:1px solid #e2e8f0;font-size:10.5px;color:${c};font-weight:700;">
+                    Tap bubble to Quick-Inspect &amp; Compare →
+                  </div>
+                </div>
+              `;
+            },
+          },
+          xAxis: {
+            name: isMobile ? 'India Demand Velocity (%)' : 'India 5–10 Year Demand Velocity (%)',
+            nameLocation: 'middle',
+            nameGap: isMobile ? 27 : 34,
+            nameTextStyle: { color: subColor, fontSize: isMobile ? 10 : 11.5, fontWeight: 600 },
+            type: 'value',
+            min: intent === 'watchlist' ? -32 : -30,
+            max: intent === 'watchlist' ? 5 : 48,
+            splitNumber: isMobile ? 4 : 6,
+            axisLabel: { color: subColor, fontSize: isMobile ? 10 : 11, formatter: (v: number) => `${v > 0 ? '+' : ''}${v}%` },
+            axisLine: { lineStyle: { color: '#cbd5e1' } },
+            splitLine: { lineStyle: { color: gridColor } },
+          },
+          yAxis: {
+            name: isMobile ? 'Mid CTC (₹L)' : 'Mid-Career CTC (₹ LPA)',
+            nameGap: isMobile ? 12 : 16,
+            nameTextStyle: { color: subColor, fontSize: isMobile ? 10 : 11.5, fontWeight: 600, align: 'left' },
+            type: 'value',
+            min: 0,
+            max: 45,
+            interval: isMobile ? 15 : undefined,
+            axisLabel: { color: subColor, fontSize: isMobile ? 10 : 11, formatter: (v: number) => `₹${v}L` },
+            axisLine: { lineStyle: { color: '#cbd5e1' } },
+            splitLine: { lineStyle: { color: gridColor } },
+          },
+          series: seriesList,
+        },
+        true
+      );
+    };
+
+    renderChart();
+
+    const handleResize = () => {
+      renderChart();
+      chart.resize();
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [filtered, intent, terminalView]);
@@ -496,13 +533,13 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                 role="tab"
                 aria-selected={terminalView === 'matrix'}
                 onClick={() => setTerminalView('matrix')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   terminalView === 'matrix'
                     ? 'bg-white text-teal-700 shadow-xs ring-1 ring-slate-200'
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" className="shrink-0">
                   <circle cx="7.5" cy="7.5" r="2.5" />
                   <circle cx="17" cy="10" r="3" />
                   <circle cx="11" cy="17" r="2" />
@@ -514,13 +551,13 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                 role="tab"
                 aria-selected={terminalView === 'heatmap'}
                 onClick={() => setTerminalView('heatmap')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   terminalView === 'heatmap'
                     ? 'bg-white text-orange-600 shadow-xs ring-1 ring-slate-200'
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" className="shrink-0">
                   <rect x="3" y="3" width="8" height="8" rx="1.5" />
                   <rect x="13" y="3" width="8" height="5" rx="1.5" />
                   <rect x="13" y="10" width="8" height="11" rx="1.5" />
@@ -598,8 +635,8 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-2.5">
-            <span className="font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="pill-scroller items-center gap-1.5 border-t border-slate-200/80 pt-2.5">
+            <span className="font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mr-1">
               Rank Lens:
             </span>
             {Object.entries(WEIGHT_PRESETS).map(([key, p]) => (
@@ -653,7 +690,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
         {terminalView === 'matrix' ? (
           <div
             ref={chartContainerRef}
-            className="h-[440px] w-full sm:h-[515px]"
+            className="h-[370px] w-full sm:h-[515px]"
             aria-label="India Career Opportunity Matrix interactive scatter plot"
           />
         ) : (
@@ -663,30 +700,32 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
 
       {/* Range-Dumbbell Career Leaderboard */}
       <section className="cv-section space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <div className="control-well inline-flex items-center gap-1 p-1">
               <button
                 type="button"
                 onClick={() => setListTab('winners')}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   listTab === 'winners'
                     ? 'bg-white text-teal-700 shadow-2xs ring-1 ring-slate-200'
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                Top Ranked in India ({filtered.length})
+                <span className="sm:hidden">Top Ranked ({filtered.length})</span>
+                <span className="hidden sm:inline">Top Ranked in India ({filtered.length})</span>
               </button>
               <button
                 type="button"
                 onClick={() => setListTab('declining')}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   listTab === 'declining'
                     ? 'bg-rose-600 text-white shadow-2xs'
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                Automation Watchlist (6)
+                <span className="sm:hidden">Watchlist (6)</span>
+                <span className="hidden sm:inline">Automation Watchlist (6)</span>
               </button>
             </div>
 
