@@ -1,0 +1,74 @@
+{
+  "site_name": "jobmarket",
+  "tagline": "India's Live Career & Future Market Opportunity Terminal (2026–2035)",
+  "country": "India",
+  "currency": "INR",
+  "generated_at": "2026-11-26T18:46:19.573095+00:00",
+  "snapshot_date": "2026-11-26",
+  "career_count": 69,
+  "sector_count": 8,
+  "hub_count": 7,
+  "default_weights": {
+    "growth": 0.28,
+    "compensation": 0.24,
+    "momentum": 0.2,
+    "ai_resilience": 0.16,
+    "accessibility": 0.12
+  },
+  "india_benchmarks": {
+    "median_mid_lpa": 14.0,
+    "avg_growth_pct": 19.1,
+    "gdp_growth_pct": 7.57,
+    "gdp_year": "2025",
+    "ict_exports_pct": 48.6,
+    "ilo_unemp_pct": 4.22,
+    "services_share_pct": 32.56,
+    "industry_share_pct": 25.82,
+    "agri_share_pct": 41.63
+  },
+  "live_postings_sampled": 616,
+  "data_sources": [
+    {
+      "name": "World Bank Open Data — India (IND) 10-Year Macro & Labor Indicators",
+      "vintage": "Live API series through 2025",
+      "url": "https://data.worldbank.org/country/india",
+      "license": "CC BY 4.0",
+      "role": "Official 10-year India GDP growth, unemployment, youth unemployment, services/industry/agriculture workforce transition, female LFPR & ICT service export share."
+    },
+    {
+      "name": "MoSPI Periodic Labour Force Survey (PLFS), NASSCOM GCC & WEF Future of Jobs (India)",
+      "vintage": "2025–2026 India Country Releases",
+      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+      "license": "Public Research Attribution",
+      "role": "India headline labor trends, 2,100+ Global Capability Centre (GCC) demand drivers, and India fastest-growing vs. automation-exposed role taxonomy."
+    },
+    {
+      "name": "India Compensation Benchmarks (Michael Page India, AmbitionBox & Instahyre Synthesis)",
+      "vintage": "2025–2026 ₹ LPA Bands",
+      "url": "https://www.michaelpage.co.in/",
+      "license": "Curated Industry Benchmark Synthesis",
+      "role": "Fresher (0–2y), Mid-Career (3–6y), and Senior (7+y) ₹ Lakhs Per Annum (LPA) ranges plus Product/GCC vs. IT Services pay differentials."
+    },
+    {
+      "name": "O*NET 31.0 Occupational Skills & Hot Technologies Database",
+      "vintage": "O*NET 31.0",
+      "url": "https://www.onetcenter.org/database.html",
+      "license": "CC BY 4.0",
+      "role": "Standardized core skills, Hot & In-Demand software stacks, emerging tasks, and work-activity exposure indices mapped onto Indian career roles."
+    },
+    {
+      "name": "U.S. BLS 2025–2035 Employment Projections (Global Structural Reference)",
+      "vintage": "2025–2035",
+      "url": "https://www.bls.gov/emp/tables.htm",
+      "license": "Public Domain",
+      "role": "Global 10-year trajectory benchmark and Table 1.12 economist AI/automation utilization notes cross-referenced per occupation."
+    },
+    {
+      "name": "Live Hiring Feeds (Remotive, Arbeitnow & optional Adzuna India API)",
+      "vintage": "Sampled 2026-11-26 (616 active postings)",
+      "url": "https://developer.adzuna.com/",
+      "license": "Public API Attribution",
+      "role": "Live skill demand buzz; supports automatic Adzuna India (`in`) live job counts & INR salary histograms via GitHub Secrets."
+    }
+  ]
+}

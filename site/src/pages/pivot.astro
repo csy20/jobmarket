@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PivotFinder from '../components/PivotFinder';
+import catalog from '../data/catalog.json';
+import skills from '../data/skills.json';
+import type { IndiaCareer } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="India Career Pivot & Skill-Gap Finder" activeNav="pivot">
+  <header class="stage-hero mb-6 p-6 sm:p-7 space-y-2">
+    <span class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-teal-800">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+      jobmarket Mobility &amp; Upskilling Engine
+    </span>
+    <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+      India Career Pivot &amp; <span class="font-editorial text-[1.12em] font-normal text-orange-600">Skill-Gap Finder.</span>
+    </h1>
+    <p class="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+      Moving out of manual QA, L1 BPO, or Tally bookkeeping—or stepping up into AI, Cloud, or Product? Discover the highest-ROI Indian transitions with exact ₹ LPA upside and bridge skills.
+    </p>
+  </header>
+
+  <PivotFinder client:load catalog={catalog as IndiaCareer[]} skillsData={skills} base={base} />
+</BaseLayout>

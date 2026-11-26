@@ -1,0 +1,95 @@
+name: Build, Refresh Data & Deploy jobmarket to GitHub Pages
+
+on:
+  schedule:
+    # Automatically refresh live World Bank India, Remotive/Arbeitnow & optional Adzuna India data every Monday 06:00 UTC
+    - cron: "0 6 * * 1"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: "Run Python ETL pipeline to fetch latest live data before building"
+        required: false
+        default: "true"
+      force_download:
+        description: "Force re-download of BLS & O*NET reference archives"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv (scheduled / manual data refresh)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data == 'true')
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run India ETL pipeline & validate data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data == 'true')
+        working-directory: pipeline
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: |
+          uv sync --frozen || uv sync
+          if [ "${{ inputs.force_download }}" = "true" ]; then
+            uv run python run_pipeline.py --force-download
+          else
+            uv run python run_pipeline.py
+          fi
+
+      - name: Commit updated snapshots & static JSON
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data == 'true')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots/ site/public/data/ site/src/data/
+          git diff --staged --quiet || (git commit -m "chore(data): automated jobmarket India data refresh" && git push)
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies & build static site + Pagefind index
+        working-directory: site
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

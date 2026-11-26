@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CareerComparator from '../components/CareerComparator';
+import catalog from '../data/catalog.json';
+import type { IndiaCareer } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Compare India Careers Side-by-Side (₹ LPA & Outlook)" activeNav="compare">
+  <header class="stage-hero mb-6 p-6 sm:p-7 space-y-2">
+    <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-orange-700">
+      <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+      jobmarket Head-to-Head Benchmark
+    </span>
+    <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+      Side-by-Side India Career <span class="font-editorial text-[1.12em] font-normal text-teal-700">Comparator.</span>
+    </h1>
+    <p class="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+      Weigh Fresher → Senior ₹ LPA ladders, hiring corridors, education pathways, GCC premiums, and AI resilience across up to 3 Indian careers.
+    </p>
+  </header>
+
+  <CareerComparator client:load catalog={catalog as IndiaCareer[]} base={base} />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CareerExplorer from '../components/CareerExplorer';
+import catalog from '../data/catalog.json';
+import meta from '../data/meta.json';
+import type { IndiaCareer } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Explore All India Careers — ₹ LPA, Hubs & Growth" activeNav="explore">
+  <header class="stage-hero mb-6 p-6 sm:p-7">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-orange-700">
+          <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+          jobmarket Directory · {meta.career_count} India Careers
+        </span>
+        <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          Explore Careers Across <span class="font-editorial text-[1.12em] font-normal text-teal-700">India.</span>
+        </h1>
+        <p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
+          Filter by Indian hiring corridor, education stream, sector, and AI resilience—switch seamlessly between visual range cards and a sortable ₹ LPA table.
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 font-mono-code text-xs tabular-nums">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-center">
+          <div class="text-[9.5px] uppercase text-slate-500">Tracked</div>
+          <div class="text-base font-extrabold text-slate-950">{meta.career_count}</div>
+        </div>
+        <div class="rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-center">
+          <div class="text-[9.5px] uppercase text-teal-700">Median Mid</div>
+          <div class="text-base font-extrabold text-teal-800">₹{meta.india_benchmarks.median_mid_lpa}L</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <CareerExplorer client:load catalog={catalog as IndiaCareer[]} base={base} />
+</BaseLayout>

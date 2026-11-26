@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CareerRadarChart from '../../components/CareerRadarChart';
+import SalaryTrajectoryChart from '../../components/SalaryTrajectoryChart';
+import IndiaSalaryCalculator from '../../components/IndiaSalaryCalculator';
+import SkillReadinessWidget from '../../components/SkillReadinessWidget';
+import SalaryRangeDumbbell from '../../components/ui/SalaryRangeDumbbell';
+import ScoreArcGauge from '../../components/ui/ScoreArcGauge';
+import CompareToggleButton from '../../components/ui/CompareToggleButton';
+import careersFull from '../../data/careers_full.json';
+import meta from '../../data/meta.json';
+import {
+  AI_CATEGORY_COLORS,
+  formatHiringK,
+  formatLPA,
+  formatLPADelta,
+  formatSignedPct,
+} from '../../lib/format';
+import type { FullIndiaCareer } from '../../lib/types';
+
+export function getStaticPaths() {
+  return (careersFull as FullIndiaCareer[]).map((career) => ({
+    params: { slug: career.slug },
+    props: { career },
+  }));
+}
+
+interface Props {
+  career: FullIndiaCareer;
+}
+
+const { career } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replace(/^\//, '')}`;
+const aiMeta = AI_CATEGORY_COLORS[career.ai_impact.category];
+---
+
+<BaseLayout title={`${career.title} in India — ₹ LPA, Hubs & Roadmap`} description={career.catalyst} activeNav="explore">
+  <div class="space-y-6">
+    <!-- Top Breadcrumb & Persistent Compare Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <nav class="flex items-center gap-1.5 text-[var(--text-secondary)]" aria-label="Breadcrumb">
+        <a href={href('')} class="hover:text-[var(--accent-primary)]">jobmarket Terminal</a>
+        <span>/</span>
+        <a href={href(`explore/?sector=${encodeURIComponent(career.sector)}`)} class="hover:text-[var(--accent-primary)]">
+          {career.sector}
+        </a>
+        <span>/</span>
+        <span class="font-semibold text-[var(--text-primary)]">{career.title}</span>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <CompareToggleButton client:load slug={career.slug} variant="pill" />
+        <a
+          href={href('pivot/')}
+          class="rounded-xl bg-[var(--accent-primary)] px-3.5 py-1.5 font-bold text-white hover:opacity-95"
+        >
+          Pivot Roadmap →
+        </a>
+      </div>
+    </div>
+
+    <!-- Pure-White Editorial Dossier Masthead -->
+    <section id="overview" class="stage-hero scroll-mt-28 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl space-y-3.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 font-mono-code text-xs font-bold text-orange-700">
+              India Rank #{career.rank} of {meta.career_count}
+            </span>
+            <span class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold ${aiMeta?.badgeClass ?? ''}`}>
+              <span class={`h-1.5 w-1.5 rounded-full ${aiMeta?.dotClass ?? 'bg-teal-600'}`}></span>
+              {career.ai_impact.category}
+            </span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-semibold text-slate-600">
+              {career.education_stream}
+            </span>
+          </div>
+
+          <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            {career.title}
+          </h1>
+
+          <p class="text-sm leading-relaxed text-slate-600">{career.description}</p>
+
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-xs font-bold text-slate-900 mr-1">Top Indian Hiring Hubs:</span>
+            {career.hiring_hubs.map((city) => (
+              <a
+                href={href(`explore/?city=${encodeURIComponent(city)}`)}
+                class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 shadow-2xs transition hover:border-teal-600 hover:text-teal-700"
+              >
+                {city}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="shrink-0 flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-xs">
+          <ScoreArcGauge score={career.scores.opportunity} size="lg" label="India Score" />
+          <div class="mt-1 font-mono-code text-[11px] font-bold text-teal-700">{career.quadrant}</div>
+        </div>
+      </div>
+
+      <!-- Hairline Summary Metrics -->
+      <div class="bento-hairline grid-cols-2 lg:grid-cols-4 tabular-nums">
+        <div class="bento-cell p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mid-Career Median</div>
+          <div class="mt-1 font-mono-code text-2xl font-extrabold text-teal-700">{formatLPA(career.lpa_mid)}</div>
+          <div class="text-[11px] text-slate-500">{formatLPA(career.lpa_entry)} fresher → {formatLPA(career.lpa_senior)} senior</div>
+        </div>
+        <div class="bento-cell p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">India Demand Velocity</div>
+          <div class={`mt-1 font-mono-code text-2xl font-extrabold ${career.india_growth_pct >= 20 ? 'text-emerald-700' : career.india_growth_pct < 0 ? 'text-rose-600' : 'text-slate-950'}`}>
+            {formatSignedPct(career.india_growth_pct)}
+          </div>
+          <div class="text-[11px] text-slate-500">~{formatHiringK(career.annual_hiring_k)} annual openings</div>
+        </div>
+        <div class="bento-cell p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">AI Resilience</div>
+          <div class="mt-1 font-mono-code text-2xl font-extrabold text-slate-950">
+            {career.ai_impact.resilience_score}<span class="text-xs font-normal text-slate-400">/100</span>
+          </div>
+          <div class="text-[11px] text-slate-500">{career.ai_impact.category}</div>
+        </div>
+        <div class="bento-cell p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Global BLS 10-Yr Ref</div>
+          <div class="mt-1 font-mono-code text-2xl font-extrabold text-slate-950">
+            {career.bls_global_growth_pct !== null ? formatSignedPct(career.bls_global_growth_pct) : 'N/A'}
+          </div>
+          <div class="text-[11px] text-slate-500">SOC {career.soc_code} benchmark</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Section Jump Nav Bar -->
+    <nav
+      aria-label="Dossier sections"
+      class="sticky top-[61px] z-20 control-well px-2 py-1.5 backdrop-blur-md"
+    >
+      <div class="pill-scroller gap-1 text-xs font-bold">
+        <a href="#compensation" class="rounded-lg px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]">₹ LPA &amp; In-Hand Calc</a>
+        <a href="#ai-check" class="rounded-lg px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]">AI Reality &amp; Radar</a>
+        <a href="#skills" class="rounded-lg px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]">Skill Readiness</a>
+        {career.pivots?.length > 0 && (
+          <a href="#pivots" class="rounded-lg px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]">India Upgrade Pivots</a>
+        )}
+      </div>
+    </nav>
+
+    <!-- Compensation Trajectory + Interactive In-Hand CTC Calculator -->
+    <section id="compensation" class="scroll-mt-32 space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="surface-card p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-primary)]">
+              10-Year India Earnings Curve (₹ LPA)
+            </span>
+            <h2 class="text-lg font-extrabold text-[var(--text-primary)]">Core India Market vs. Top-Quartile GCC / Product</h2>
+          </div>
+
+          <SalaryTrajectoryChart
+            client:visible
+            title={career.title}
+            entry={career.lpa_entry}
+            mid={career.lpa_mid}
+            senior={career.lpa_senior}
+            contracting={career.india_growth_pct < 0}
+          />
+
+          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 p-3.5">
+            <SalaryRangeDumbbell
+              entry={career.lpa_entry}
+              mid={career.lpa_mid}
+              senior={career.lpa_senior}
+              contracting={career.india_growth_pct < 0}
+              showAxisTicks
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <IndiaSalaryCalculator
+            client:visible
+            title={career.title}
+            entry={career.lpa_entry}
+            mid={career.lpa_mid}
+            senior={career.lpa_senior}
+            contracting={career.india_growth_pct < 0}
+          />
+        </div>
+      </div>
+
+      <!-- India Catalyst, GCC Reality & Pathway Bento -->
+      <div class="bento-hairline grid-cols-1 md:grid-cols-3">
+        <div class="bento-cell p-5 space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-warm)]">GCC &amp; Pay Reality</span>
+          <p class="text-xs leading-relaxed font-semibold text-[var(--text-primary)]">{career.gcc_premium}</p>
+        </div>
+        <div class="bento-cell p-5 space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-primary)]">India Growth Catalyst</span>
+          <p class="text-xs leading-relaxed text-[var(--text-primary)]">{career.catalyst}</p>
+        </div>
+        <div class="bento-cell p-5 space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">Typical India Entry Pathway</span>
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{career.india_pathway}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radar + AI Reality Check -->
+    <section id="ai-check" class="scroll-mt-32 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="surface-card p-5 lg:col-span-5 space-y-2">
+        <h2 class="text-base font-extrabold text-[var(--text-primary)]">5-Factor Opportunity Profile</h2>
+        <CareerRadarChart client:visible title={career.title} scores={career.scores} />
+        <div class="bento-hairline grid-cols-5 text-center text-[11px] tabular-nums">
+          <div class="bento-cell py-2">
+            <div class="text-[var(--text-muted)] text-[10px]">Growth</div>
+            <div class="font-mono-code font-bold">{career.scores.growth}</div>
+          </div>
+          <div class="bento-cell py-2">
+            <div class="text-[var(--text-muted)] text-[10px]">₹ LPA</div>
+            <div class="font-mono-code font-bold">{career.scores.compensation}</div>
+          </div>
+          <div class="bento-cell py-2">
+            <div class="text-[var(--text-muted)] text-[10px]">Pulse</div>
+            <div class="font-mono-code font-bold">{career.scores.momentum}</div>
+          </div>
+          <div class="bento-cell py-2">
+            <div class="text-[var(--text-muted)] text-[10px]">AI Safe</div>
+            <div class="font-mono-code font-bold">{career.scores.ai_resilience}</div>
+          </div>
+          <div class="bento-cell py-2">
+            <div class="text-[var(--text-muted)] text-[10px]">Access</div>
+            <div class="font-mono-code font-bold">{career.scores.accessibility}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card p-5 sm:p-6 lg:col-span-7 space-y-4">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+            AI &amp; Automation Reality Check
+          </span>
+          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">
+            {career.ai_impact.category} · Resilience {career.ai_impact.resilience_score}/100
+          </h2>
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{career.ai_impact.rationale}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold">
+              <span>Digital / Routine Info Exposure</span>
+              <span class="font-mono-code">{career.ai_impact.digital_intensity}/100</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[var(--bg-well)] overflow-hidden">
+              <div class="h-full rounded-full bg-orange-500" style={`width: ${career.ai_impact.digital_intensity}%`}></div>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)]">From O*NET 31.0 cognitive &amp; computer workflow intensity.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold">
+              <span>Human, Clinical &amp; Physical Moat</span>
+              <span class="font-mono-code">{career.ai_impact.human_moat}/100</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[var(--bg-well)] overflow-hidden">
+              <div class="h-full rounded-full bg-teal-500" style={`width: ${career.ai_impact.human_moat}%`}></div>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)]">From O*NET hands-on, leadership, physical &amp; interpersonal tasks.</p>
+          </div>
+        </div>
+
+        {career.bls_utilization_factors?.length > 0 && (
+          <div class="rounded-xl border border-[var(--accent-primary)]/25 bg-[var(--accent-primary-soft)] p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--text-primary)]">
+              Global Structural Economist Note (BLS 2025–2035 Table 1.12 Reference)
+            </div>
+            <ul class="space-y-1.5 text-xs text-[var(--text-secondary)]">
+              {career.bls_utilization_factors.map((f) => (
+                <li class="leading-relaxed">
+                  <strong class="text-[var(--text-primary)]">{f.industry}:</strong> {f.note}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Interactive Skill Readiness + O*NET Hot Stack -->
+    <section id="skills" class="scroll-mt-32 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="surface-card p-5 sm:p-6 lg:col-span-6 space-y-4">
+        <SkillReadinessWidget
+          client:visible
+          careerTitle={career.title}
+          skills={career.india_skills}
+          base={base}
+        />
+
+        {career.core_tasks?.length > 0 && (
+          <div class="border-t border-[var(--border-subtle)] pt-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">Core Responsibilities (O*NET 31.0)</h3>
+            <ul class="space-y-1.5 text-xs text-[var(--text-secondary)] list-disc pl-4">
+              {career.core_tasks.slice(0, 4).map((t) => <li class="leading-relaxed">{t}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div class="surface-card p-5 sm:p-6 lg:col-span-6 space-y-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-primary)]">O*NET 31.0 Reference Stack</span>
+          <h2 class="text-base font-extrabold text-[var(--text-primary)]">Hot &amp; In-Demand Tools</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {career.software_skills?.length > 0 ? (
+            career.software_skills.slice(0, 10).map((sw) => (
+              <span
+                class:list={[
+                  'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold',
+                  sw.in_demand || sw.hot
+                    ? 'border-teal-200 bg-teal-50 text-teal-800'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-well)] text-[var(--text-primary)]',
+                ]}
+              >
+                {(sw.in_demand || sw.hot) && <span aria-hidden="true">⚡</span>}
+                {sw.name}
+              </span>
+            ))
+          ) : (
+            <p class="text-xs text-[var(--text-secondary)]">Primarily hands-on clinical, field, or domain-certified execution.</p>
+          )}
+        </div>
+
+        {career.top_skills?.length > 0 && (
+          <div class="border-t border-[var(--border-subtle)] pt-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">Foundational Strengths</h3>
+            <div class="space-y-2">
+              {career.top_skills.slice(0, 5).map((s) => (
+                <div class="space-y-1 text-xs">
+                  <div class="flex justify-between">
+                    <span class="font-medium text-[var(--text-primary)]">{s.name}</span>
+                    <span class="font-mono-code text-[var(--text-secondary)]">{s.importance.toFixed(1)}/5</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-[var(--bg-well)] overflow-hidden">
+                    <div class="h-full rounded-full bg-[var(--accent-primary)]" style={`width: ${Math.min(100, (s.importance / 5) * 100)}%`} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Adjacent India Upgrade Pivots -->
+    {career.pivots?.length > 0 && (
+      <section id="pivots" class="cv-section scroll-mt-32 surface-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-warm)]">
+              India Career Mobility Graph
+            </span>
+            <h2 class="text-lg font-extrabold text-[var(--text-primary)]">Best Adjacent Career Pivots from {career.title}</h2>
+          </div>
+          <a href={href('pivot/')} class="text-xs font-bold text-[var(--accent-primary)] hover:underline">
+            Open Full Pivot Finder →
+          </a>
+        </div>
+
+        <div class="bento-hairline grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {career.pivots.map((p) => (
+            <div class="bento-cell p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] text-[var(--text-secondary)]">{p.sector}</div>
+                    <a href={href(`careers/${p.slug}/`)} class="font-extrabold text-sm text-[var(--text-primary)] hover:text-[var(--accent-primary)]">
+                      {p.title}
+                    </a>
+                  </div>
+                  <span class="shrink-0 rounded-lg bg-[var(--accent-primary-soft)] px-2 py-0.5 font-mono-code text-xs font-bold text-[var(--accent-primary)]">
+                    {p.overlap_pct}% fit
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-mono-code tabular-nums">
+                  <span class="font-bold text-[var(--text-primary)]">{formatLPA(p.lpa_mid)} mid</span>
+                  <span class={p.lpa_delta >= 0 ? 'font-bold text-[var(--tone-emerald)]' : 'font-bold text-[var(--tone-rose)]'}>
+                    {formatLPADelta(p.lpa_delta)}
+                  </span>
+                  <span class="text-[var(--text-secondary)]">{formatSignedPct(p.india_growth_pct)}</span>
+                </div>
+                {p.skills_to_add?.length > 0 && (
+                  <p class="text-[11px] text-[var(--text-secondary)]">
+                    <strong class="text-[var(--text-primary)]">Bridge:</strong> {p.skills_to_add.join(', ')}
+                  </p>
+                )}
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-[var(--border-subtle)] text-xs">
+                <a href={href(`compare/?roles=${career.slug},${p.slug}`)} class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                  Compare ⇄
+                </a>
+                <a href={href(`careers/${p.slug}/`)} class="font-bold text-[var(--accent-primary)] hover:underline">
+                  Dossier →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

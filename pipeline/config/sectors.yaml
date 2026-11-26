@@ -1,0 +1,197 @@
+# Sector taxonomy and default transparent Opportunity Score weights
+default_weights:
+  growth: 0.28
+  compensation: 0.22
+  momentum: 0.20
+  ai_resilience: 0.18
+  accessibility: 0.12
+
+# Priority SOC codes guaranteed to be included (modern high-interest careers + emerging + disrupted benchmarks)
+priority_socs:
+  # AI, Software & Data
+  - "15-2051" # Data Scientists
+  - "15-1252" # Software Developers
+  - "15-1212" # Information Security Analysts
+  - "15-1221" # Computer and Information Research Scientists (AI/ML Research)
+  - "15-1243" # Database Architects
+  - "15-1242" # Database Administrators
+  - "15-1244" # Network and Computer Systems Administrators
+  - "15-1241" # Computer Network Architects
+  - "15-1253" # Software Quality Assurance Analysts and Testers
+  - "15-1254" # Web Developers
+  - "15-1255" # Web and Digital Interface Designers
+  - "15-1211" # Computer Systems Analysts
+  - "15-1231" # Computer Network Support Specialists
+  - "15-1232" # Computer User Support Specialists
+  - "15-2031" # Operations Research Analysts
+  - "15-2041" # Statisticians
+  - "15-2011" # Actuaries
+  - "15-1251" # Computer Programmers (important AI-disrupted benchmark)
+  - "11-3021" # Computer and Information Systems Managers
+  # Clean Energy, Robotics & Engineering
+  - "47-2231" # Solar Photovoltaic Installers
+  - "49-9081" # Wind Turbine Service Technicians
+  - "17-2071" # Electrical Engineers
+  - "17-2072" # Electronics Engineers
+  - "17-2061" # Computer Hardware Engineers
+  - "17-2141" # Mechanical Engineers
+  - "17-2051" # Civil Engineers
+  - "17-2081" # Environmental Engineers
+  - "17-2031" # Bioengineers and Biomedical Engineers
+  - "17-2112" # Industrial Engineers
+  - "17-2011" # Aerospace Engineers
+  - "17-2041" # Chemical Engineers
+  - "17-2131" # Materials Engineers
+  - "17-2161" # Nuclear Engineers
+  - "17-3024" # Electro-Mechanical and Mechatronics Technologists (Robotics)
+  - "17-3023" # Electrical and Electronic Engineering Technologists
+  - "19-2041" # Environmental Scientists and Specialists
+  - "19-1021" # Biochemists and Biophysicists
+  - "19-1042" # Medical Scientists
+  # Healthcare & Clinical
+  - "29-1171" # Nurse Practitioners
+  - "29-1071" # Physician Assistants
+  - "29-1141" # Registered Nurses
+  - "29-1123" # Physical Therapists
+  - "29-1122" # Occupational Therapists
+  - "29-1127" # Speech-Language Pathologists
+  - "29-1051" # Pharmacists
+  - "29-1215" # Family Medicine Physicians
+  - "29-1223" # Psychiatrists
+  - "29-1249" # Surgeons
+  - "29-1021" # Dentists, General
+  - "29-1292" # Dental Hygienists
+  - "29-2032" # Diagnostic Medical Sonographers
+  - "29-2034" # Radiologic Technologists
+  - "29-2072" # Medical Records Specialists
+  - "31-1120" # Home Health and Personal Care Aides
+  - "31-2021" # Physical Therapist Assistants
+  - "31-9092" # Medical Assistants
+  - "11-9111" # Medical and Health Services Managers
+  - "21-1018" # Substance Abuse, Behavioral Disorder, and Mental Health Counselors
+  - "19-3033" # Clinical and Counseling Psychologists
+  # Finance, Business & Management
+  - "13-2051" # Financial and Investment Analysts
+  - "13-2052" # Personal Financial Advisors
+  - "13-2099" # Financial Specialists, All Other (Quant / Risk)
+  - "13-2011" # Accountants and Auditors
+  - "13-1111" # Management Analysts
+  - "13-1161" # Market Research Analysts and Marketing Specialists
+  - "13-1082" # Project Management Specialists
+  - "13-1081" # Logisticians
+  - "13-1071" # Human Resources Specialists
+  - "13-1151" # Training and Development Specialists
+  - "11-3031" # Financial Managers
+  - "11-2021" # Marketing Managers
+  - "11-2022" # Sales Managers
+  - "11-1021" # General and Operations Managers
+  - "11-1011" # Chief Executives
+  - "11-9021" # Construction Managers
+  - "11-3071" # Transportation, Storage, and Distribution Managers
+  # Skilled Trades, Aviation & Energy Infrastructure
+  - "47-2111" # Electricians
+  - "47-2152" # Plumbers, Pipefitters, and Steamfitters
+  - "49-9021" # Heating, Air Conditioning, and Refrigeration Mechanics (HVAC)
+  - "49-9041" # Industrial Machinery Mechanics
+  - "49-3011" # Aircraft Mechanics and Service Technicians
+  - "47-4021" # Elevator and Escalator Installers and Repairers
+  - "49-9051" # Electrical Power-Line Installers and Repairers
+  - "47-2031" # Carpenters
+  - "51-4121" # Welders, Cutters, Solderers, and Brazers
+  - "51-9161" # Computer Numerically Controlled Tool Operators
+  - "53-2011" # Airline Pilots, Copilots, and Flight Engineers
+  - "53-2012" # Commercial Pilots
+  - "53-3032" # Heavy and Tractor-Trailer Truck Drivers
+  # Creative, Design, Legal, Education & Public
+  - "27-1024" # Graphic Designers
+  - "27-1021" # Commercial and Industrial Designers
+  - "27-1014" # Special Effects Artists and Animators
+  - "27-4032" # Film and Video Editors
+  - "27-3042" # Technical Writers
+  - "27-3031" # Public Relations Specialists
+  - "23-1011" # Lawyers
+  - "23-2011" # Paralegals and Legal Assistants
+  - "25-1021" # Computer Science Teachers, Postsecondary
+  - "25-2021" # Elementary School Teachers
+  - "25-2031" # Secondary School Teachers
+  - "25-9031" # Instructional Coordinators
+  - "17-1011" # Architects
+  # High-Disruption / Declining Benchmarks (crucial honest contrast!)
+  - "43-4051" # Customer Service Representatives
+  - "43-9021" # Data Entry Keyers
+  - "43-9022" # Word Processors and Typists
+  - "43-3031" # Bookkeeping, Accounting, and Auditing Clerks
+  - "43-6014" # Secretaries and Administrative Assistants
+  - "43-9061" # Office Clerks, General
+  - "41-2011" # Cashiers
+  - "41-9041" # Telemarketers
+  - "13-1031" # Claims Adjusters, Examiners, and Investigators
+  - "43-3071" # Tellers
+
+# Clean human-friendly sector mapping from SOC prefixes & specific overrides
+soc_sector_overrides:
+  "15-1212": "Cybersecurity & Cloud"
+  "15-1241": "Cybersecurity & Cloud"
+  "15-1244": "Cybersecurity & Cloud"
+  "15-1242": "Cybersecurity & Cloud"
+  "15-1243": "Cybersecurity & Cloud"
+  "15-1231": "Cybersecurity & Cloud"
+  "11-3021": "AI, Software & Data"
+  "47-2231": "Clean Energy & Climate"
+  "49-9081": "Clean Energy & Climate"
+  "17-2081": "Clean Energy & Climate"
+  "19-2041": "Clean Energy & Climate"
+  "17-2161": "Clean Energy & Climate"
+  "49-9051": "Clean Energy & Climate"
+  "17-2031": "Healthcare & Biotech"
+  "19-1021": "Healthcare & Biotech"
+  "19-1042": "Healthcare & Biotech"
+  "11-9111": "Healthcare & Biotech"
+  "21-1018": "Healthcare & Biotech"
+  "19-3033": "Healthcare & Biotech"
+  "11-9021": "Skilled Trades & Infrastructure"
+  "11-3071": "Operations & Logistics"
+  "13-1081": "Operations & Logistics"
+  "11-2021": "Creative, Media & Growth"
+  "11-2022": "Creative, Media & Growth"
+  "13-1161": "Creative, Media & Growth"
+  "15-1255": "Creative, Media & Growth"
+
+soc_prefix_sectors:
+  "15": "AI, Software & Data"
+  "17": "Engineering & Robotics"
+  "19": "Science & Research"
+  "29": "Healthcare & Biotech"
+  "31": "Healthcare & Biotech"
+  "21": "Healthcare & Biotech"
+  "13": "Finance, Business & Strategy"
+  "11": "Finance, Business & Strategy"
+  "47": "Skilled Trades & Infrastructure"
+  "49": "Skilled Trades & Infrastructure"
+  "51": "Operations & Logistics"
+  "53": "Operations & Logistics"
+  "27": "Creative, Media & Growth"
+  "41": "Creative, Media & Growth"
+  "23": "Education, Legal & Public"
+  "25": "Education, Legal & Public"
+  "33": "Education, Legal & Public"
+  "43": "Admin & Business Support"
+  "35": "Operations & Logistics"
+  "37": "Skilled Trades & Infrastructure"
+  "39": "Operations & Logistics"
+  "45": "Clean Energy & Climate"
+
+# Map sector to FRED JOLTS series for live macro sector momentum
+sector_fred_series:
+  "AI, Software & Data": "JTS540099JOL"
+  "Cybersecurity & Cloud": "JTS540099JOL"
+  "Engineering & Robotics": "JTS3000JOL"
+  "Clean Energy & Climate": "JTS2300JOL"
+  "Healthcare & Biotech": "JTS6200JOL"
+  "Finance, Business & Strategy": "JTS540099JOL"
+  "Skilled Trades & Infrastructure": "JTS2300JOL"
+  "Operations & Logistics": "JTS3000JOL"
+  "Creative, Media & Growth": "JTS540099JOL"
+  "Education, Legal & Public": "JTSJOL"
+  "Science & Research": "JTS540099JOL"
+  "Admin & Business Support": "JTS540099JOL"

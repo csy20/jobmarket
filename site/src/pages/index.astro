@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroMarketSpotlight from '../components/HeroMarketSpotlight';
+import OpportunityMatrix from '../components/OpportunityMatrix';
+import catalog from '../data/catalog.json';
+import meta from '../data/meta.json';
+import { formatLPA, formatSignedPct } from '../lib/format';
+import type { IndiaCareer, SiteMeta } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replace(/^\//, '')}`;
+const m = meta as SiteMeta;
+const bench = m.india_benchmarks;
+const list = catalog as IndiaCareer[];
+
+// Curated 4-card Hairline Bento Podium highlighting breadth across India's economy
+const podium = [
+  { tag: '#1 Overall · AI & GCC', accent: 'bg-teal-600', role: list[0] },
+  { tag: 'Fastest Rising · +44%', accent: 'bg-emerald-600', role: list.find((c) => c.slug === 'genai-llm-engineer') || list[1] },
+  { tag: 'Deep-Tech Chip Wave', accent: 'bg-orange-500', role: list.find((c) => c.slug === 'vlsi-semiconductor-engineer') || list[5] },
+  { tag: 'Top Non-Coding Track', accent: 'bg-sky-600', role: list.find((c) => c.slug === 'b2b-enterprise-saas-sales') || list[6] },
+];
+---
+
+<BaseLayout title="India Career & Future Market Opportunity Terminal" activeNav="home">
+  <!-- Flagship Pure-White Architectural Hero -->
+  <section class="stage-hero mb-6 p-5 sm:p-8 lg:p-9 space-y-6">
+    <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+      <!-- Left Editorial Command Pitch -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10.5px] sm:text-[11px] font-semibold text-slate-600 shadow-2xs">
+          <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+          <span class="font-bold text-slate-950 whitespace-nowrap">jobmarket India · 2026–2035</span>
+          <span class="text-slate-300">·</span>
+          <span class="font-mono-code text-orange-600 font-bold whitespace-nowrap">{m.career_count} Roles · 7 Hubs</span>
+        </div>
+
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.03]">
+          See where India&apos;s best careers pay{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-teal-700">next.</span>
+        </h1>
+
+        <p class="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+          Real-time market terminal built exclusively for India—benchmarking{' '}
+          <strong class="text-slate-950">Fresher → Senior ₹ LPA ladders</strong>, monthly in-hand take-home pay, GCC &amp; Make-in-India demand, and AI disruption risk.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            href={href('pivot/')}
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-teal-800"
+          >
+            <span>Find My India Pivot</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={href('trends/')}
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-xs font-bold text-slate-900 shadow-2xs transition hover:border-orange-500 hover:text-orange-700"
+          >
+            <span>Official 7-Hub India Map</span>
+          </a>
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 cursor-pointer"
+          >
+            <span>Jump</span>
+            <kbd class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono-code text-[10px] text-slate-500">⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] font-medium text-slate-500">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+            World Bank IND ({bench.gdp_year || '2025'})
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+            O*NET 31.0 &amp; BLS Ref
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-600"></span>
+            FY25–26 New Regime In-Hand
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Interactive Instant Role Worth Explorer -->
+      <div class="lg:col-span-6">
+        <HeroMarketSpotlight client:load catalog={list} base={base} />
+      </div>
+    </div>
+
+    <!-- Unified Live India Macro Telemetry Ribbon (Crisp Alabaster on White) -->
+    <div class="grid grid-cols-2 gap-3 border-t border-slate-200/80 pt-5 sm:grid-cols-4 tabular-nums">
+      <div class="rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">India Real GDP</div>
+        <div class="mt-0.5 flex items-baseline gap-2">
+          <span class="font-mono-code text-xl font-extrabold text-emerald-700">
+            {bench.gdp_growth_pct ? `${bench.gdp_growth_pct}%` : '7.57%'}
+          </span>
+          <span class="text-[10px] text-slate-500">WB {bench.gdp_year || '2025'}</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">ICT Service Exports</div>
+        <div class="mt-0.5 flex items-baseline gap-2">
+          <span class="font-mono-code text-xl font-extrabold text-teal-700">
+            {bench.ict_exports_pct ? `${bench.ict_exports_pct}%` : '48.6%'}
+          </span>
+          <span class="text-[10px] text-slate-500">2,100+ GCCs</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">ILO Unemployment</div>
+        <div class="mt-0.5 flex items-baseline gap-2">
+          <span class="font-mono-code text-xl font-extrabold text-slate-950">
+            {bench.ilo_unemp_pct ? `${bench.ilo_unemp_pct}%` : '4.22%'}
+          </span>
+          <span class="text-[10px] text-slate-500">PLFS 4.9%</span>
+        </div>
+      </div>
+
+      {bench.services_share_pct && bench.industry_share_pct && bench.agri_share_pct && (
+        <div class="rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <span>Workforce Mix</span>
+            <span class="font-mono-code text-teal-700 font-bold">{bench.services_share_pct}% Svc</span>
+          </div>
+          <div class="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-slate-200">
+            <div class="bg-teal-600" style={`width: ${bench.services_share_pct}%`} title="Services"></div>
+            <div class="bg-orange-500" style={`width: ${bench.industry_share_pct}%`} title="Industry"></div>
+            <div class="bg-slate-400" style={`width: ${bench.agri_share_pct}%`} title="Agriculture"></div>
+          </div>
+          <div class="mt-1 flex justify-between font-mono-code text-[9.5px] text-slate-500">
+            <span>Svc {bench.services_share_pct}%</span>
+            <span>Ind {bench.industry_share_pct}%</span>
+            <span>Agri {bench.agri_share_pct}%</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Hairline Bento Breakout Spotlight Strip -->
+  <section class="bento-hairline mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" aria-label="India breakout career spotlights">
+    {podium.map(({ tag, accent, role }) => (
+      <a
+        href={href(`careers/${role.slug}/`)}
+        class="bento-cell group relative flex flex-col justify-between p-4 transition hover:bg-slate-50"
+      >
+        <span class={`absolute top-0 left-0 right-0 h-[2.5px] ${accent} opacity-80 transition group-hover:opacity-100`} aria-hidden="true"></span>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600">{tag}</span>
+          <span class="rounded-md bg-teal-50 px-1.5 py-0.5 font-mono-code text-[11px] font-extrabold text-teal-700">
+            {role.scores.opportunity}
+          </span>
+        </div>
+        <div class="mt-2 font-display text-sm font-extrabold text-slate-950 group-hover:text-teal-700 truncate">
+          {role.title}
+        </div>
+        <div class="mt-1.5 flex items-center justify-between font-mono-code text-xs tabular-nums">
+          <span class="text-slate-500">
+            {formatLPA(role.lpa_entry)} → <strong class="text-slate-950">{formatLPA(role.lpa_mid)}</strong> → {formatLPA(role.lpa_senior)}
+          </span>
+          <span class="font-bold text-emerald-700">▲ {formatSignedPct(role.india_growth_pct)}</span>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <!-- Flagship 2-Mode White Market Terminal + Quick-Peek Drawer + Range Dumbbell Leaderboard -->
+  <OpportunityMatrix
+    client:load
+    catalog={list}
+    meta={m}
+    base={base}
+  />
+</BaseLayout>

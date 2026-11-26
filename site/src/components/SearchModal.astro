@@ -1,0 +1,208 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<dialog id="global-search-dialog" class="search-dialog" aria-label="Command palette — search India careers, hubs, and quick actions">
+  <div class="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3.5">
+    <div class="flex items-center gap-3 flex-1">
+      <svg class="text-[var(--accent-primary)] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="quick-search-input"
+        type="search"
+        placeholder="Jump to any India career, metro hub, skill (VLSI, CA, GenAI)..."
+        class="w-full bg-transparent text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none"
+        autocomplete="off"
+      />
+    </div>
+    <button
+      type="button"
+      id="close-search-btn"
+      class="ml-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-well)] px-2 py-0.5 text-[11px] font-mono-code text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+    >
+      ESC
+    </button>
+  </div>
+
+  <div id="quick-search-results" class="max-h-[62vh] overflow-y-auto p-2.5 text-sm"></div>
+
+  <div class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-well)] px-4 py-2 text-[11px] text-[var(--text-secondary)]">
+    <div class="flex items-center gap-3">
+      <span><kbd class="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 font-mono-code text-[10px]">↑↓</kbd> Navigate</span>
+      <span><kbd class="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 font-mono-code text-[10px]">↵</kbd> Open</span>
+    </div>
+    <span class="font-mono-code text-[10px]">jobmarket · India</span>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ base }}>
+  (() => {
+    const dialog = document.getElementById('global-search-dialog');
+    const input = document.getElementById('quick-search-input');
+    const resultsEl = document.getElementById('quick-search-results');
+    const closeBtn = document.getElementById('close-search-btn');
+    if (!dialog || !input || !resultsEl) return;
+
+    let catalogCache = null;
+    let activeIdx = 0;
+    let currentLinks = [];
+    const cleanBase = base.endsWith('/') ? base : base + '/';
+
+    const QUICK_ACTIONS = [
+      { title: 'Compare AI/ML vs Product Manager vs CA', sub: 'Head-to-head India matchup', href: `${cleanBase}compare/?roles=ai-ml-engineer,product-manager-tech,chartered-accountant`, badge: 'Compare' },
+      { title: 'Find My Best India Career Pivot', sub: 'Transition from QA, BPO, Tally or SWE', href: `${cleanBase}pivot/`, badge: 'Pivot' },
+      { title: 'Explore 7 Indian Metro Hiring Hubs', sub: 'Interactive India corridor map & live World Bank macro', href: `${cleanBase}trends/`, badge: 'Hubs' },
+      { title: 'Explore Bengaluru Opportunities', sub: 'AI, SaaS, VLSI & GCC capital', href: `${cleanBase}explore/?city=Bengaluru`, badge: 'City' },
+    ];
+
+    async function loadCatalog() {
+      if (catalogCache) return catalogCache;
+      try {
+        const res = await fetch(`${cleanBase}data/catalog.json`);
+        catalogCache = await res.json();
+      } catch {
+        catalogCache = [];
+      }
+      return catalogCache;
+    }
+
+    function updateHighlight() {
+      const nodes = resultsEl.querySelectorAll('[data-cmd-item]');
+      nodes.forEach((n, idx) => {
+        if (idx === activeIdx) {
+          n.classList.add('bg-[var(--accent-primary-soft)]', 'ring-1', 'ring-[var(--accent-primary)]/40');
+          n.scrollIntoView({ block: 'nearest' });
+        } else {
+          n.classList.remove('bg-[var(--accent-primary-soft)]', 'ring-1', 'ring-[var(--accent-primary)]/40');
+        }
+      });
+    }
+
+    function renderItems(q, catalog) {
+      activeIdx = 0;
+      if (!q) {
+        const top5 = catalog.slice(0, 5);
+        currentLinks = [...QUICK_ACTIONS.map((a) => a.href), ...top5.map((c) => `${cleanBase}careers/${c.slug}/`)];
+        const actionsHtml = QUICK_ACTIONS.map(
+          (a, i) => `
+          <a data-cmd-item data-idx="${i}" href="${a.href}" class="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-subtle)]">
+            <div class="min-w-0">
+              <div class="font-semibold text-xs text-[var(--text-primary)] truncate">${a.title}</div>
+              <div class="text-[11px] text-[var(--text-secondary)] truncate">${a.sub}</div>
+            </div>
+            <span class="shrink-0 rounded-md bg-[var(--bg-well)] border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-warm)]">${a.badge}</span>
+          </a>`
+        ).join('');
+
+        const topHtml = top5.map(
+          (c, i) => `
+          <a data-cmd-item data-idx="${QUICK_ACTIONS.length + i}" href="${cleanBase}careers/${c.slug}/" class="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-subtle)]">
+            <div class="min-w-0">
+              <div class="font-semibold text-xs text-[var(--text-primary)] truncate">#${c.rank} ${c.title}</div>
+              <div class="text-[11px] text-[var(--text-secondary)] truncate">${c.sector} · ${(c.hiring_hubs || []).slice(0, 3).join(', ')}</div>
+            </div>
+            <div class="shrink-0 text-right tabular-nums">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-primary)]">₹${c.lpa_entry}L → ₹${c.lpa_senior}L</div>
+              <div class="text-[10px] text-[var(--text-secondary)]">Score ${c.scores.opportunity}</div>
+            </div>
+          </a>`
+        ).join('');
+
+        resultsEl.innerHTML = `
+          <div class="px-2.5 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Quick Actions</div>
+          <div class="space-y-0.5">${actionsHtml}</div>
+          <div class="px-2.5 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Top Breakout Careers in India</div>
+          <div class="space-y-0.5">${topHtml}</div>
+        `;
+        updateHighlight();
+        return;
+      }
+
+      const matches = catalog
+        .filter((c) => {
+          const hay = [
+            c.title,
+            c.sector,
+            c.education_stream,
+            c.india_pathway,
+            ...(c.hiring_hubs || []),
+            ...(c.india_skills || []),
+            ...(c.hot_tech || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return hay.includes(q);
+        })
+        .slice(0, 12);
+
+      currentLinks = matches.map((c) => `${cleanBase}careers/${c.slug}/`);
+      if (!matches.length) {
+        resultsEl.innerHTML = `<p class="px-3 py-8 text-center text-xs text-[var(--text-secondary)]">No India careers matched "<strong>${q.replace(/</g, '&lt;')}</strong>".</p>`;
+        return;
+      }
+
+      resultsEl.innerHTML = `<div class="space-y-0.5">${matches
+        .map(
+          (c, i) => `
+          <a data-cmd-item data-idx="${i}" href="${cleanBase}careers/${c.slug}/" class="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-subtle)]">
+            <div class="min-w-0">
+              <div class="font-semibold text-xs text-[var(--text-primary)] truncate">${c.title}</div>
+              <div class="text-[11px] text-[var(--text-secondary)] truncate">${c.sector} · ${(c.hiring_hubs || []).slice(0, 3).join(', ')}</div>
+            </div>
+            <div class="shrink-0 text-right tabular-nums">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-primary)]">₹${c.lpa_entry}L → ₹${c.lpa_senior}L</div>
+              <div class="text-[10px] text-[var(--text-secondary)]">Score ${c.scores.opportunity} · ${c.india_growth_pct >= 0 ? '+' : ''}${c.india_growth_pct}%</div>
+            </div>
+          </a>`
+        )
+        .join('')}</div>`;
+      updateHighlight();
+    }
+
+    async function openSearch() {
+      if (!dialog.open) dialog.showModal();
+      input.value = '';
+      input.focus();
+      const catalog = await loadCatalog();
+      renderItems('', catalog);
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((el) => {
+      el.addEventListener('click', openSearch);
+    });
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (!currentLinks.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % currentLinks.length;
+        updateHighlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + currentLinks.length) % currentLinks.length;
+        updateHighlight();
+      } else if (e.key === 'Enter' && currentLinks[activeIdx]) {
+        e.preventDefault();
+        window.location.href = currentLinks[activeIdx];
+      }
+    });
+
+    input.addEventListener('input', async () => {
+      const catalog = await loadCatalog();
+      renderItems(input.value.trim().toLowerCase(), catalog);
+    });
+  })();
+</script>

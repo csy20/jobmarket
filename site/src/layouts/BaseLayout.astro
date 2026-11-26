@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import SearchModal from '../components/SearchModal.astro';
+import CompareDock from '../components/CompareDock';
+import catalog from '../data/catalog.json';
+import meta from '../data/meta.json';
+import type { IndiaCareer } from '../lib/types';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'explore' | 'trends' | 'compare' | 'pivot' | 'methodology';
+}
+
+const {
+  title,
+  description = 'jobmarket — India’s live career & future market opportunity terminal (2026–2035) with ₹ LPA salary ladders, interactive market heatmap, 7 Indian hiring hubs & skill pivots.',
+  activeNav = 'home',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replace(/^\//, '')}`;
+
+const navItems = [
+  { id: 'home', label: 'Market Terminal', path: '' },
+  { id: 'explore', label: 'Explore Roles', path: 'explore/' },
+  { id: 'trends', label: 'India Hubs & Macro', path: 'trends/' },
+  { id: 'compare', label: 'Compare', path: 'compare/' },
+  { id: 'pivot', label: 'Pivot Finder', path: 'pivot/' },
+  { id: 'methodology', label: 'Data', path: 'methodology/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="expect" href="#main-content" blocking="render" />
+    <title>{title} — jobmarket India</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex flex-col min-h-dvh bg-[#f8f9fa] text-[#09090b]">
+    <!-- Floating Frosted White Header -->
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/92 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <a href={href('')} class="flex items-center gap-2.5 shrink-0 group">
+          <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 shadow-xs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="13" width="3.5" height="7" rx="1.5" fill="#ffffff" opacity="0.65" />
+              <rect x="8.5" y="9" width="3.5" height="11" rx="1.5" fill="#ffffff" />
+              <rect x="14" y="4.5" width="3.5" height="15.5" rx="1.5" fill="#fb923c" />
+              <circle cx="20.2" cy="6.2" r="2.1" fill="#ffffff" />
+            </svg>
+          </span>
+          <div class="leading-none">
+            <div class="flex items-center gap-1.5 font-display text-[1.15rem] font-extrabold tracking-tight text-slate-950">
+              <span>job<span class="text-teal-700">market</span></span>
+              <span class="rounded-md border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[9.5px] font-bold tracking-wider text-orange-700">
+                IN
+              </span>
+            </div>
+            <div class="hidden sm:block mt-0.5 text-[10.5px] font-medium text-slate-500">
+              India Career &amp; ₹ LPA Intelligence
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a
+              href={href(item.path)}
+              class:list={[
+                'rounded-lg px-3 py-1.5 text-xs font-bold transition',
+                activeNav === item.id
+                  ? 'bg-white text-teal-700 shadow-xs ring-1 ring-slate-200'
+                  : 'text-slate-600 hover:text-slate-950',
+              ]}
+              aria-current={activeNav === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 shadow-2xs transition hover:border-teal-600 hover:text-slate-950 cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hidden sm:inline">Search jobmarket...</span>
+            <kbd class="hidden xl:inline rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500">
+              ⌘K
+            </kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Single-Row Scrollable Nav -->
+      <nav class="pill-scroller lg:hidden items-center gap-1 border-t border-slate-200 bg-white px-4 py-2" aria-label="Mobile navigation">
+        {navItems.map((item) => (
+          <a
+            href={href(item.path)}
+            class:list={[
+              'rounded-lg px-3 py-1 text-xs font-bold transition',
+              activeNav === item.id
+                ? 'bg-teal-700 text-white'
+                : 'text-slate-600 hover:bg-slate-100',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main-content" data-pagefind-body class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-slate-200 bg-white pb-14">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 font-display font-extrabold text-sm text-slate-950">
+            <span>job<span class="text-teal-700">market</span></span>
+            <span class="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-orange-700">INDIA · OPEN DATA</span>
+          </div>
+          <p class="max-w-2xl leading-relaxed">
+            Snapshot <span class="font-mono-code text-slate-900 font-semibold">{meta.snapshot_date}</span> · {meta.career_count} India-focused careers · World Bank India (IND) Open Data, MoSPI PLFS, NASSCOM GCC &amp; WEF Future of Jobs India benchmarks, O*NET 31.0 (CC BY 4.0) &amp; BLS global reference notes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 font-bold">
+          <a href={href('methodology/')} class="text-slate-900 hover:text-teal-700 underline underline-offset-4">
+            Methodology &amp; Citations
+          </a>
+          <a href={href('data/catalog.json')} target="_blank" class="text-slate-900 hover:text-teal-700 underline underline-offset-4">
+            Raw India JSON ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <SearchModal />
+    <CompareDock client:idle catalog={catalog as IndiaCareer[]} base={base} />
+  </body>
+</html>

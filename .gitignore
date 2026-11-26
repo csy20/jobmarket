@@ -1,0 +1,17 @@
+# Python pipeline
+pipeline/.venv/
+pipeline/__pycache__/
+pipeline/**/__pycache__/
+*.pyc
+
+# Large raw archives (auto-downloaded by pipeline if absent)
+data/raw/
+
+# Astro site
+site/node_modules/
+site/dist/
+site/.astro/
+
+# OS / editors
+.DS_Store
+.env
