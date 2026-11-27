@@ -37,6 +37,65 @@ const mobileNav = [
   { id: 'compare', label: 'Compare', path: 'compare/' },
   { id: 'pivot', label: 'Pivot', path: 'pivot/' },
 ];
+
+const connectedSites = [
+  {
+    id: 'csy20',
+    name: 'csy20.me',
+    domain: 'csy20.me',
+    url: 'https://csy20.me',
+    icon: href('sites/csy20.webp'),
+    lightWell: false,
+  },
+  {
+    id: '02-os',
+    name: '02_OS',
+    domain: '02os.xyz',
+    url: 'https://02os.xyz',
+    icon: href('sites/02-os.svg'),
+    lightWell: true,
+  },
+  {
+    id: 'bytewise',
+    name: 'ByteWise',
+    domain: 'bytewise.lol',
+    url: 'https://bytewise.lol',
+    icon: href('sites/bytewise.png'),
+    lightWell: false,
+  },
+  {
+    id: 'nen',
+    name: 'Nen',
+    domain: 'trynen.xyz',
+    url: 'https://trynen.xyz',
+    icon: href('sites/nen.png'),
+    lightWell: true,
+  },
+  {
+    id: 'learnllm',
+    name: 'LearnLLM',
+    domain: 'learnllm.online',
+    url: 'https://learnllm.online',
+    icon: href('sites/learnllm.svg'),
+    lightWell: false,
+  },
+  {
+    id: 'contribute-pulse',
+    name: 'Contribute Pulse',
+    domain: 'contribute-pulse.vercel.app',
+    url: 'https://contribute-pulse.vercel.app/',
+    icon: href('sites/contribute-pulse.svg'),
+    lightWell: false,
+  },
+  {
+    id: 'jobmarket',
+    name: 'jobmarket',
+    domain: 'jobmarket.site',
+    url: href(''),
+    icon: href('sites/jobmarket.svg'),
+    lightWell: false,
+  },
+];
 ---
 
 <!doctype html>
@@ -135,35 +194,118 @@ const mobileNav = [
     </main>
 
     <footer class="mt-14 border-t border-slate-200/90 bg-white pb-24 lg:pb-12">
-      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2 font-display font-extrabold text-sm text-slate-950">
-            <span>job<span class="text-teal-700">market</span><span class="text-slate-400 font-normal">.site</span></span>
-            <span class="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-orange-700">
-              ALL INDIA · OCT 2026 SNAPSHOT
-            </span>
+      <div class="mx-auto max-w-7xl px-4 py-8 text-xs text-slate-600 sm:px-6 space-y-6">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 font-display font-extrabold text-sm text-slate-950">
+              <span>job<span class="text-teal-700">market</span><span class="text-slate-400 font-normal">.site</span></span>
+              <span class="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-orange-700">
+                ALL INDIA · OCT 2026 SNAPSHOT
+              </span>
+            </div>
+            <p class="max-w-2xl leading-relaxed">
+              Verified All-India national snapshot (<span class="font-mono-code text-slate-900 font-semibold">Oct 2026</span>): MoSPI PLFS household survey, Naukri JobSpeak platform hiring index &amp; Jobspiq tech posting sample, alongside {meta.career_count} Indian career ladders, World Bank IND long-run context &amp; O*NET 31.0 skills.
+            </p>
           </div>
-          <p class="max-w-2xl leading-relaxed">
-            Verified All-India national snapshot (<span class="font-mono-code text-slate-900 font-semibold">Oct 2026</span>): MoSPI PLFS household survey, Naukri JobSpeak platform hiring index &amp; Jobspiq tech posting sample, alongside {meta.career_count} Indian career ladders, World Bank IND long-run context &amp; O*NET 31.0 skills.
-          </p>
+          <div class="flex flex-wrap items-center gap-3 font-bold shrink-0">
+            <a
+              href={href('methodology/')}
+              class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 transition hover:border-teal-600 hover:text-teal-700"
+            >
+              <span>Data Sources &amp; Methodology</span>
+            </a>
+            <a
+              href={href('data/meta.json')}
+              target="_blank"
+              class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
+            >
+              <span>Open JSON ↗</span>
+            </a>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-3 font-bold">
-          <a
-            href={href('methodology/')}
-            class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 transition hover:border-teal-600 hover:text-teal-700"
-          >
-            <span>Data Sources &amp; Methodology</span>
-          </a>
-          <a
-            href={href('data/meta.json')}
-            target="_blank"
-            class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
-          >
-            <span>Open JSON ↗</span>
-          </a>
+
+        <div class="flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-slate-500">
+            <a
+              href="https://csy20.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-slate-700 hover:text-teal-700 transition"
+            >
+              Chitresh Yadav / csy20
+            </a>
+            <span class="text-slate-400">Built with care. Kept in the open.</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <a
+              href="https://csy20.me/ring"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View all ${connectedSites.length} connected sites`}
+              class="site-network-label"
+            >
+              Sites
+            </a>
+            <div class="site-network-stack" data-site-network-stack>
+              {connectedSites.map((site, index) => {
+                const isCurrent = site.id === 'jobmarket';
+                const tipClass =
+                  index === 0
+                    ? 'site-network-tooltip site-network-tooltip-start'
+                    : index === connectedSites.length - 1
+                      ? 'site-network-tooltip site-network-tooltip-end'
+                      : 'site-network-tooltip';
+                return (
+                  <a
+                    class:list={[
+                      'site-network-avatar',
+                      { 'is-light-well': site.lightWell },
+                    ]}
+                    href={site.url}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    target={isCurrent ? undefined : '_blank'}
+                    rel={isCurrent ? undefined : 'noopener noreferrer'}
+                    aria-label={
+                      isCurrent
+                        ? `${site.name} — current site`
+                        : `${site.name} — ${site.domain} (opens in a new tab)`
+                    }
+                  >
+                    <span class="site-network-well">
+                      <img
+                        src={site.icon}
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class={tipClass} aria-hidden="true">
+                      <strong>{site.name}</strong>
+                      <span>{isCurrent ? 'here' : site.domain}</span>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const stack = document.querySelector('[data-site-network-stack]');
+        if (!stack) return;
+        stack.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') stack.classList.add('is-dismissed');
+        });
+        stack.addEventListener('pointerleave', () => stack.classList.remove('is-dismissed'));
+        stack.addEventListener('focusin', () => stack.classList.remove('is-dismissed'));
+      })();
+    </script>
 
     <!-- Native Phone Bottom App Navigation Bar (< lg only) -->
     <nav
