@@ -89,9 +89,9 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
   const rightPct = pctOnScale(role.lpa_senior);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3.5 shadow-sm">
+    <div className="rounded-2xl border border-slate-200/90 bg-slate-100/75 p-3.5 sm:p-4 space-y-3 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]">
       {/* Top Bar: Label + Instant Role Search */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
           <span className="font-mono-code text-[10.5px] font-bold uppercase tracking-widest text-teal-800">
@@ -99,7 +99,7 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
           </span>
         </div>
 
-        <div ref={boxRef} className="relative flex-1 min-w-[185px] max-w-[260px]">
+        <div ref={boxRef} className="relative w-full sm:w-[235px]">
           <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 shadow-2xs focus-within:border-teal-600">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" className="text-slate-400 shrink-0">
               <circle cx="11" cy="11" r="8" />
@@ -174,7 +174,7 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
               className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                 active
                   ? isWatch
-                    ? 'border-rose-300 bg-rose-600 text-white shadow-2xs'
+                    ? 'border-rose-600 bg-rose-600 text-white shadow-2xs'
                     : 'border-teal-700 bg-teal-700 text-white shadow-2xs'
                   : 'border-slate-200 bg-white text-slate-600 hover:border-teal-500 hover:text-slate-950'
               }`}
@@ -186,7 +186,7 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
       </div>
 
       {/* Pure White Spotlight Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4 shadow-xs tabular-nums">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-4 space-y-3.5 shadow-xs tabular-nums">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
@@ -195,19 +195,21 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
               </span>
               <span className="truncate text-slate-500 font-medium">{role.sector}</span>
             </div>
-            <h2 className="mt-1.5 font-display text-lg font-extrabold leading-tight text-slate-950 sm:text-xl truncate">
+            <h2 className="mt-1 font-display text-[1.08rem] font-extrabold leading-snug text-slate-950 sm:text-xl line-clamp-2">
               {role.title}
             </h2>
             <p className="mt-1 text-[11.5px] leading-snug text-slate-600 line-clamp-2">{role.catalyst}</p>
           </div>
-          <ScoreArcGauge score={role.scores.opportunity} size="md" label="Score" />
+          <div className="shrink-0">
+            <ScoreArcGauge score={role.scores.opportunity} size="md" label="Score" />
+          </div>
         </div>
 
         {/* Crisp India CTC Span Bar + Monthly In-Hand Estimate */}
-        <div className="rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+        <div className="rounded-xl border border-slate-200/90 bg-slate-50/80 p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[10.5px]">
             <span className="font-bold uppercase tracking-wider text-slate-500">India CTC Ladder (₹ LPA)</span>
-            <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono-code font-bold text-emerald-800">
+            <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono-code font-bold text-emerald-800 whitespace-nowrap">
               ~{formatINRMonthly(midTakeHome.monthlyInHandRs)} in-hand @ Mid
             </span>
           </div>
@@ -222,7 +224,7 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
               style={{ left: `${leftPct}%`, width: `${Math.max(4, rightPct - leftPct)}%` }}
             />
             <span
-              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] border-2 border-white bg-slate-950 shadow-xs"
+              className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] border-2 border-white bg-slate-950 shadow-sm"
               style={{ left: `${midPct}%` }}
             />
           </div>
@@ -280,7 +282,7 @@ export default function HeroMarketSpotlight({ catalog, base }: Props) {
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => toggleCompareSlug(role.slug)}

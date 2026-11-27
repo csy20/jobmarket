@@ -385,7 +385,7 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
       {/* 2. Verified October 2026 All-India National Snapshot + Rural/Urban PLFS Chart */}
       {snap && (
         <div className="space-y-6">
-          <NationalPulseSection snapshot={snap} />
+          <NationalPulseSection snapshot={snap} defaultExpanded />
 
           <section className="surface-card p-4 sm:p-6 space-y-3">
             <div className="flex flex-wrap items-start justify-between gap-2">

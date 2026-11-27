@@ -56,53 +56,58 @@ const mobileNav = [
       rel="stylesheet"
     />
   </head>
-  <body class="flex flex-col min-h-dvh bg-[#f8f9fa] text-[#09090b]">
+  <body class="flex flex-col min-h-dvh bg-[var(--bg-canvas)] text-[#09090b]">
     <!-- Slim Pure-White Top Header (Desktop Full Pill Nav · Phone Minimal 52px App Bar) -->
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/94 backdrop-blur-xl">
+    <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6">
         <a href={href('')} class="flex items-center gap-2.5 shrink-0 group">
-          <span class="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-teal-700 shadow-xs">
+          <span class="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 shadow-xs ring-1 ring-teal-900/15 transition group-hover:scale-[1.02]">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="13" width="3.5" height="7" rx="1.5" fill="#ffffff" opacity="0.65" />
+              <rect x="3" y="13" width="3.5" height="7" rx="1.5" fill="#ffffff" opacity="0.7" />
               <rect x="8.5" y="9" width="3.5" height="11" rx="1.5" fill="#ffffff" />
               <rect x="14" y="4.5" width="3.5" height="15.5" rx="1.5" fill="#fb923c" />
               <circle cx="20.2" cy="6.2" r="2.1" fill="#ffffff" />
             </svg>
           </span>
           <div class="leading-none">
-            <div class="flex items-center gap-1.5 font-display text-[1.1rem] sm:text-[1.15rem] font-extrabold tracking-tight text-slate-950">
+            <div class="flex items-center gap-1.5 font-display text-[1.08rem] sm:text-[1.15rem] font-extrabold tracking-tight text-slate-950">
               <span>job<span class="text-teal-700">market</span></span>
-              <span class="rounded-md border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[9px] sm:text-[9.5px] font-bold tracking-wider text-orange-700">
+              <span class="inline-flex items-center gap-1 rounded-md border border-orange-200/90 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[9px] sm:text-[9.5px] font-bold tracking-wider text-orange-700">
+                <span class="h-1.5 w-1.5 rounded-full bg-orange-500 hidden sm:inline-block"></span>
                 ALL INDIA
               </span>
             </div>
             <div class="hidden sm:block mt-0.5 text-[10.5px] font-medium text-slate-500">
-              October 2026 National Snapshot &amp; ₹ LPA Intelligence
+              Oct 2026 National Snapshot &amp; ₹ LPA Intelligence
             </div>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1" aria-label="Primary navigation">
-          {desktopNav.map((item) => (
-            <a
-              href={href(item.path)}
-              class:list={[
-                'rounded-lg px-3 py-1.5 text-xs font-bold transition whitespace-nowrap',
-                activeNav === item.id
-                  ? 'bg-white text-teal-700 shadow-xs ring-1 ring-slate-200'
-                  : 'text-slate-600 hover:text-slate-950',
-              ]}
-              aria-current={activeNav === item.id ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav class="hidden lg:flex items-center gap-0.5 rounded-xl border border-slate-200/90 bg-slate-100/85 p-1" aria-label="Primary navigation">
+          {desktopNav.map((item) => {
+            const active = activeNav === item.id;
+            return (
+              <a
+                href={href(item.path)}
+                class:list={[
+                  'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition whitespace-nowrap',
+                  active
+                    ? 'bg-white text-teal-800 shadow-xs ring-1 ring-slate-200/90'
+                    : 'text-slate-600 hover:text-slate-950 hover:bg-white/60',
+                ]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {active && <span class="h-1.5 w-1.5 rounded-full bg-teal-600" aria-hidden="true" />}
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
           <a
             href={href('methodology/')}
-            class="lg:hidden inline-flex h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 hover:border-teal-600 hover:text-teal-700"
+            class="lg:hidden inline-flex h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
           >
             Sources
           </a>
@@ -110,14 +115,14 @@ const mobileNav = [
             type="button"
             data-open-search
             aria-label="Search roles, hubs, and skills"
-            class="inline-flex h-8 sm:h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-3 text-xs font-semibold text-slate-600 shadow-2xs transition hover:border-teal-600 hover:text-slate-950 cursor-pointer"
+            class="inline-flex h-8 sm:h-9 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/75 px-2.5 sm:px-3 text-xs font-semibold text-slate-600 shadow-2xs transition hover:border-teal-600 hover:bg-white hover:text-slate-950 cursor-pointer"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" class="text-slate-500">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
-            <span class="hidden sm:inline">Search jobmarket...</span>
-            <kbd class="hidden xl:inline rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500">
+            <span class="hidden sm:inline">Search {meta.career_count} roles...</span>
+            <kbd class="hidden xl:inline rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 shadow-2xs">
               ⌘K
             </kbd>
           </button>
@@ -125,15 +130,15 @@ const mobileNav = [
       </div>
     </header>
 
-    <main id="main-content" data-pagefind-body class="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 sm:px-6 sm:py-7">
+    <main id="main-content" data-pagefind-body class="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 sm:px-6 sm:py-6">
       <slot />
     </main>
 
-    <footer class="mt-14 border-t border-slate-200 bg-white pb-24 lg:pb-12">
+    <footer class="mt-14 border-t border-slate-200/90 bg-white pb-24 lg:pb-12">
       <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2 font-display font-extrabold text-sm text-slate-950">
-            <span>job<span class="text-teal-700">market</span></span>
+            <span>job<span class="text-teal-700">market</span><span class="text-slate-400 font-normal">.site</span></span>
             <span class="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-orange-700">
               ALL INDIA · OCT 2026 SNAPSHOT
             </span>
@@ -142,12 +147,19 @@ const mobileNav = [
             Verified All-India national snapshot (<span class="font-mono-code text-slate-900 font-semibold">Oct 2026</span>): MoSPI PLFS household survey, Naukri JobSpeak platform hiring index &amp; Jobspiq tech posting sample, alongside {meta.career_count} Indian career ladders, World Bank IND long-run context &amp; O*NET 31.0 skills.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-4 font-bold">
-          <a href={href('methodology/')} class="text-slate-900 hover:text-teal-700 underline underline-offset-4">
-            Data Sources &amp; Methodology
+        <div class="flex flex-wrap items-center gap-3 font-bold">
+          <a
+            href={href('methodology/')}
+            class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 transition hover:border-teal-600 hover:text-teal-700"
+          >
+            <span>Data Sources &amp; Methodology</span>
           </a>
-          <a href={href('data/meta.json')} target="_blank" class="text-slate-900 hover:text-teal-700 underline underline-offset-4">
-            Open JSON ↗
+          <a
+            href={href('data/meta.json')}
+            target="_blank"
+            class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
+          >
+            <span>Open JSON ↗</span>
           </a>
         </div>
       </div>
@@ -156,9 +168,9 @@ const mobileNav = [
     <!-- Native Phone Bottom App Navigation Bar (< lg only) -->
     <nav
       aria-label="Mobile navigation"
-      class="mobile-bottom-nav fixed bottom-0 inset-x-0 z-30 lg:hidden border-t border-slate-200 bg-white/96 backdrop-blur-xl shadow-[0_-6px_24px_-12px_rgba(15,23,42,0.12)]"
+      class="mobile-bottom-nav fixed bottom-0 inset-x-0 z-30 lg:hidden border-t border-slate-200/95 bg-white/96 backdrop-blur-xl shadow-[0_-8px_26px_-14px_rgba(15,23,42,0.14)]"
     >
-      <div class="mx-auto grid max-w-md grid-cols-5 px-1.5 pt-1.5 pb-1.5">
+      <div class="mx-auto grid max-w-md grid-cols-5 px-1.5 pt-1 pb-1.5">
         {mobileNav.map((item) => {
           const active = activeNav === item.id;
           return (
@@ -166,10 +178,16 @@ const mobileNav = [
               href={href(item.path)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-bold transition',
-                active ? 'bg-teal-50 text-teal-800' : 'text-slate-500 hover:text-slate-900',
+                'relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10.5px] font-bold transition',
+                active ? 'bg-teal-50/85 text-teal-800' : 'text-slate-500 hover:text-slate-900',
               ]}
             >
+              {active && (
+                <span
+                  aria-hidden="true"
+                  class="absolute top-0 left-1/2 -translate-x-1/2 h-[2.5px] w-6 rounded-b-full bg-teal-700"
+                />
+              )}
               {item.id === 'home' && (
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={active ? '2.4' : '2'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 12h4l3-9 4 18 3-9h4" />

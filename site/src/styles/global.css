@@ -11,32 +11,20 @@
   }
 }
 
-@property --fade-start {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-end {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 /* ==========================================================================
    jobmarket Design System — Pure Crisp White Editorial Financial Terminal
    ========================================================================== */
 :root {
   color-scheme: light only;
 
-  /* Pure White & Architectural Alabaster Surfaces */
-  --bg-canvas: #f8f9fa;
-  --bg-well: #f1f5f9;
+  /* Cool Architectural Porcelain Canvas + Pure Crisp White Cards */
+  --bg-canvas: #f2f4f7;
+  --bg-well: #eaeff5;
   --bg-subtle: #f8fafc;
   --bg-surface: #ffffff;
   --bg-elevated: #ffffff;
 
-  --border-subtle: #e2e8f0;
+  --border-subtle: #dde3ec;
   --border-strong: #cbd5e1;
 
   --text-primary: #09090b;
@@ -62,6 +50,7 @@ html {
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, .font-display {
@@ -96,15 +85,16 @@ body {
   .stage-hero {
     position: relative;
     background:
-      radial-gradient(ellipse 65% 58% at 6% 0%, rgba(15, 118, 110, 0.07), transparent 58%),
-      radial-gradient(ellipse 50% 48% at 94% 0%, rgba(234, 88, 12, 0.06), transparent 55%),
+      radial-gradient(ellipse 62% 56% at 4% 0%, rgba(15, 118, 110, 0.08), transparent 60%),
+      radial-gradient(ellipse 52% 48% at 96% 0%, rgba(234, 88, 12, 0.065), transparent 56%),
       #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(15, 23, 42, 0.09);
     border-radius: 1.5rem;
     color: var(--text-primary);
     box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
       0 1px 2px rgba(15, 23, 42, 0.04),
-      0 20px 44px -26px rgba(15, 23, 42, 0.12);
+      0 18px 40px -24px rgba(15, 23, 42, 0.13);
   }
 
   .stage-hero::before {
@@ -114,10 +104,10 @@ body {
     border-radius: inherit;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 92% 82% at 50% 25%, black 35%, transparent 100%);
+      linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 22%, black 30%, transparent 100%);
   }
 
   .stage-hero > * {
@@ -125,35 +115,35 @@ body {
     z-index: 1;
   }
 
-  /* Recessed Control Well */
+  /* Recessed Tactile Control Well */
   .control-well {
     background-color: var(--bg-well);
     border: 1px solid var(--border-subtle);
     border-radius: 1rem;
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.045);
   }
 
   /* Pure White Elevated Card */
   .surface-card {
     background-color: #ffffff;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid rgba(15, 23, 42, 0.085);
     border-radius: 1.25rem;
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.03),
-      0 14px 32px -20px rgba(15, 23, 42, 0.09);
+      0 1px 2px rgba(15, 23, 42, 0.035),
+      0 12px 28px -18px rgba(15, 23, 42, 0.10);
   }
 
   /* Soft Highlight Accent Card (White with delicate mint/saffron editorial wash) */
   .surface-accent {
     background:
-      radial-gradient(circle at 95% 5%, rgba(234, 88, 12, 0.06), transparent 44%),
-      radial-gradient(circle at 5% 95%, rgba(15, 118, 110, 0.07), transparent 46%),
+      radial-gradient(circle at 95% 5%, rgba(234, 88, 12, 0.065), transparent 44%),
+      radial-gradient(circle at 5% 95%, rgba(15, 118, 110, 0.075), transparent 46%),
       #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 1.25rem;
     box-shadow:
       0 1px 2px rgba(15, 23, 42, 0.04),
-      0 16px 36px -20px rgba(15, 23, 42, 0.11);
+      0 16px 36px -20px rgba(15, 23, 42, 0.12);
   }
 
   /* Hairline Bento Grid */
@@ -164,6 +154,7 @@ body {
     overflow: hidden;
     display: grid;
     gap: 1px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
 
   .bento-cell {
@@ -178,8 +169,10 @@ body {
   }
 
   .card-interactive:hover {
-    border-color: #0f766e;
-    box-shadow: 0 18px 36px -18px rgba(15, 118, 110, 0.20);
+    border-color: rgba(15, 118, 110, 0.55);
+    box-shadow:
+      0 1px 3px rgba(15, 118, 110, 0.08),
+      0 18px 36px -18px rgba(15, 118, 110, 0.22);
     @media (prefers-reduced-motion: no-preference) {
       transform: translateY(-2px);
     }
@@ -194,28 +187,20 @@ body {
   }
 
   .heatmap-tile:hover {
-    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.18);
     @media (prefers-reduced-motion: no-preference) {
       transform: translateY(-2px);
     }
   }
 
-  /* Horizontal single-row scroller with scroll-driven fade edges */
+  /* Zero-clipping single-row horizontal scroller */
   .pill-scroller {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: inline proximity;
-    scroll-padding-inline: 2rem;
-    --fade-size: 2rem;
-    mask:
-      linear-gradient(black, black) no-clip subtract,
-      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
-    animation: reveal-fade-start linear both, hide-fade-end linear both;
-    animation-timeline: scroll(self inline);
-    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
   }
 
   .pill-scroller::-webkit-scrollbar {
@@ -226,14 +211,6 @@ body {
     flex: none;
     scroll-snap-align: start;
   }
-}
-
-@keyframes reveal-fade-start {
-  to { --fade-start: var(--fade-size); }
-}
-
-@keyframes hide-fade-end {
-  from { --fade-end: var(--fade-size); }
 }
 
 .cv-section {
@@ -253,9 +230,10 @@ body {
   max-inline-size: 100%;
   max-block-size: min(74vh, 780px);
   container-type: inline-size;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(15, 23, 42, 0.085);
   border-radius: 1.25rem;
   background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .responsive-table-wrapper table {
@@ -302,7 +280,7 @@ body {
 }
 
 @container (width < 720px) {
-  .responsive-table-wrapper { max-block-size: none; border: none; background: transparent; }
+  .responsive-table-wrapper { max-block-size: none; border: none; background: transparent; box-shadow: none; }
   .responsive-table-wrapper table,
   .responsive-table-wrapper thead,
   .responsive-table-wrapper tbody,
@@ -311,11 +289,12 @@ body {
   .responsive-table-wrapper td { display: block; }
   .responsive-table-wrapper thead { display: none; }
   .responsive-table-wrapper tbody tr {
-    margin-block-end: 0.875rem;
-    border: 1px solid var(--border-subtle);
+    margin-block-end: 0.75rem;
+    border: 1px solid rgba(15, 23, 42, 0.085);
     border-radius: 1rem;
     overflow: hidden;
     background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
   .responsive-table-wrapper tbody th { position: static; background-color: #f8fafc; }
   .responsive-table-wrapper tbody td {
@@ -343,7 +322,7 @@ dialog.search-dialog {
   width: min(94vw, 660px);
   max-height: 82vh;
   margin: auto;
-  box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.24);
   opacity: 0;
   transition: opacity 180ms ease-out, display 180ms, overlay 180ms;
   transition-behavior: allow-discrete;
@@ -379,7 +358,7 @@ dialog.quick-drawer {
   border: none;
   border-left: 1px solid var(--border-strong);
   padding: 0;
-  box-shadow: -20px 0 60px -15px rgba(15, 23, 42, 0.18);
+  box-shadow: -20px 0 60px -15px rgba(15, 23, 42, 0.20);
   opacity: 0;
   transition: opacity 200ms ease-out, display 200ms, overlay 200ms;
   transition-behavior: allow-discrete;
@@ -420,6 +399,8 @@ dialog.quick-drawer::backdrop {
 
 input[type="range"] {
   accent-color: #0f766e;
+  height: 6px;
+  border-radius: 9999px;
 }
 
 .mobile-bottom-nav {

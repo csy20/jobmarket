@@ -21,6 +21,7 @@ type SortKey = 'opportunity' | 'lpa_mid' | 'lpa_senior' | 'india_growth_pct' | '
 
 export default function CareerExplorer({ catalog, base }: Props) {
   const [view, setView] = useState<'cards' | 'table'>('cards');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [query, setQuery] = useState('');
   const [sector, setSector] = useState('ALL');
   const [hub, setHub] = useState('ALL');
@@ -137,14 +138,45 @@ export default function CareerExplorer({ catalog, base }: Props) {
     }
   };
 
-  const hasFilters = Boolean(query || sector !== 'ALL' || hub !== 'ALL' || stream !== 'ALL' || aiCat !== 'ALL');
+  const activeDropdownCount = [sector !== 'ALL', hub !== 'ALL', stream !== 'ALL', aiCat !== 'ALL'].filter(Boolean).length;
+  const hasFilters = Boolean(query || activeDropdownCount > 0);
 
   return (
     <div className="space-y-5">
-      {/* Recessed Control Well — Zero Native <select> */}
+      {/* Recessed Control Well — Ergonomic Collapsible Filters on Phone · Full Grid on Desktop */}
       <div className="control-well p-3.5 sm:p-4 space-y-3">
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="flex items-center gap-2 md:hidden">
+          <div className="flex flex-1 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 focus-within:border-[var(--accent-primary)]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-[var(--text-muted)] shrink-0">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search role, skill (VLSI, SQL, CA)..."
+              className="w-full bg-transparent text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((o) => !o)}
+            aria-expanded={mobileFiltersOpen}
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"
+          >
+            <span>Filters</span>
+            {activeDropdownCount > 0 && (
+              <span className="rounded-full bg-teal-700 px-1.5 py-0.5 font-mono-code text-[10px] text-white">
+                {activeDropdownCount}
+              </span>
+            )}
+            <span className="text-slate-500">{mobileFiltersOpen ? '▲' : '▾'}</span>
+          </button>
+        </div>
+
+        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden'} md:grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-12`}>
+          <div className="hidden md:block md:col-span-4">
             <div className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 focus-within:border-[var(--accent-primary)]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-[var(--text-muted)] shrink-0">
                 <circle cx="11" cy="11" r="8" />
@@ -163,7 +195,7 @@ export default function CareerExplorer({ catalog, base }: Props) {
             <CustomFilterSelect label="Sector" value={sector} options={sectorOptions} allLabel="All" onChange={setSector} />
           </div>
           <div className="md:col-span-2">
-            <CustomFilterSelect label="Hub" value={hub} options={hubOptions} allLabel="All" onChange={setHub} />
+            <CustomFilterSelect label="Region" value={hub} options={hubOptions} allLabel="All India" onChange={setHub} />
           </div>
           <div className="md:col-span-2">
             <CustomFilterSelect label="Stream" value={stream} options={streamOptions} allLabel="All" onChange={setStream} />

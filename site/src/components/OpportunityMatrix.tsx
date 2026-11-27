@@ -520,19 +520,19 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
             </p>
           </div>
 
-          <div className="flex w-full sm:w-auto flex-wrap items-center justify-between sm:justify-end gap-2">
+          <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2">
             {/* 2-Mode Terminal Switcher */}
             <div
               role="tablist"
               aria-label="Market visualization view"
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
+              className="grid flex-1 sm:flex-none grid-cols-2 sm:inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={terminalView === 'matrix'}
                 onClick={() => setTerminalView('matrix')}
-                className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   terminalView === 'matrix'
                     ? 'bg-white text-teal-700 shadow-xs ring-1 ring-slate-200'
                     : 'text-slate-600 hover:text-slate-950'
@@ -543,14 +543,15 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                   <circle cx="17" cy="10" r="3" />
                   <circle cx="11" cy="17" r="2" />
                 </svg>
-                <span>Quadrant Matrix</span>
+                <span className="sm:hidden">Matrix</span>
+                <span className="hidden sm:inline">Quadrant Matrix</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={terminalView === 'heatmap'}
                 onClick={() => setTerminalView('heatmap')}
-                className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   terminalView === 'heatmap'
                     ? 'bg-white text-orange-600 shadow-xs ring-1 ring-slate-200'
                     : 'text-slate-600 hover:text-slate-950'
@@ -562,11 +563,12 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                   <rect x="13" y="10" width="8" height="11" rx="1.5" />
                   <rect x="3" y="13" width="8" height="8" rx="1.5" />
                 </svg>
-                <span>Market Heatmap</span>
+                <span className="sm:hidden">Heatmap</span>
+                <span className="hidden sm:inline">Market Heatmap</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               {hasCustomFilter && (
                 <button
                   type="button"
@@ -579,7 +581,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
               <button
                 type="button"
                 onClick={() => setShowSliders((s) => !s)}
-                className={`rounded-xl border px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+                className={`whitespace-nowrap rounded-xl border px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   showSliders
                     ? 'border-teal-600 bg-teal-50 text-teal-800'
                     : 'border-slate-300 bg-white text-slate-800 hover:border-teal-600'
@@ -747,7 +749,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                <span className="sm:hidden">Top Ranked ({filtered.length})</span>
+                <span className="sm:hidden">Top ({filtered.length})</span>
                 <span className="hidden sm:inline">Top Ranked in India ({filtered.length})</span>
               </button>
               <button
@@ -759,7 +761,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
                     : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                <span className="sm:hidden">Watchlist (6)</span>
+                <span className="sm:hidden">Risk (6)</span>
                 <span className="hidden sm:inline">Automation Watchlist (6)</span>
               </button>
             </div>
@@ -768,7 +770,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
               <button
                 type="button"
                 onClick={() => setListLayout('cards')}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   listLayout === 'cards'
                     ? 'bg-white text-slate-950 shadow-2xs ring-1 ring-slate-200'
                     : 'text-slate-600'
@@ -779,13 +781,14 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
               <button
                 type="button"
                 onClick={() => setListLayout('tape')}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
                   listLayout === 'tape'
                     ? 'bg-white text-slate-950 shadow-2xs ring-1 ring-slate-200'
                     : 'text-slate-600'
                 }`}
               >
-                Dense Tape
+                <span className="sm:hidden">Table</span>
+                <span className="hidden sm:inline">Dense Tape</span>
               </button>
             </div>
           </div>

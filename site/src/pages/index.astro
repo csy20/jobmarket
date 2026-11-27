@@ -25,18 +25,21 @@ const podium = [
 
 <BaseLayout title="All-India Job Market Pulse & Career Opportunity Terminal (Oct 2026)" activeNav="home">
   <!-- Flagship Pure-White Architectural Hero (Desktop Editorial · Phone App-Ergonomic) -->
-  <section class="stage-hero mb-6 p-4 sm:p-7 lg:p-9 space-y-5 sm:space-y-6">
+  <section class="stage-hero mb-5 sm:mb-6 p-4 sm:p-7 lg:p-8">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
       <!-- Left Editorial Command Pitch -->
       <div class="lg:col-span-6 space-y-4 sm:space-y-5">
         <div class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-[11px] font-semibold text-slate-600 shadow-2xs">
-          <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
           <span class="font-bold text-slate-950 whitespace-nowrap">All India · {snap.short_period} Snapshot</span>
           <span class="text-slate-300">·</span>
           <span class="font-mono-code text-orange-600 font-bold whitespace-nowrap">{m.career_count} Careers</span>
         </div>
 
-        <h1 class="font-display text-[2rem] leading-[1.06] font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.03]">
+        <h1 class="font-display text-[2rem] leading-[1.06] font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.2rem] lg:leading-[1.03]">
           Where India&apos;s job market is moving{' '}
           <span class="font-editorial text-[1.12em] font-normal text-teal-700">next.</span>
         </h1>
@@ -65,23 +68,23 @@ const podium = [
           <button
             type="button"
             data-open-search
-            class="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 cursor-pointer"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-transparent px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-slate-200 hover:bg-slate-50 hover:text-slate-950 cursor-pointer"
           >
-            <span>Jump</span>
-            <kbd class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono-code text-[10px] text-slate-500">⌘K</kbd>
+            <span>Quick Jump</span>
+            <kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono-code text-[10px] text-slate-500 shadow-2xs">⌘K</kbd>
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[10.5px] sm:text-[11px] font-medium text-slate-500">
-          <span class="inline-flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[10.5px] font-semibold text-slate-600">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-slate-50/90 px-2 py-0.5">
             <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
             MoSPI PLFS ({snap.short_period})
           </span>
-          <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-slate-50/90 px-2 py-0.5">
             <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
             Naukri JobSpeak ({snap.short_period})
           </span>
-          <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-slate-50/90 px-2 py-0.5">
             <span class="h-1.5 w-1.5 rounded-full bg-sky-600"></span>
             Jobspiq ({snap.short_period})
           </span>
@@ -95,33 +98,38 @@ const podium = [
     </div>
   </section>
 
-  <!-- Verified All-India October 2026 National Snapshot (PLFS Rural/Urban + Naukri Platform Index + Jobspiq Posting Sample) -->
-  <div class="mb-6">
-    <NationalPulseSection snapshot={snap} />
+  <!-- Verified All-India October 2026 National Snapshot (6-Card Executive Strip + Interactive Breakdown Tabs) -->
+  <div class="mb-5 sm:mb-6">
+    <NationalPulseSection client:load snapshot={snap} />
   </div>
 
   <!-- Hairline Bento Breakout Spotlight Strip -->
-  <section class="bento-hairline mb-7 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" aria-label="India breakout career spotlights">
+  <section class="bento-hairline mb-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" aria-label="India breakout career spotlights">
     {podium.map(({ tag, accent, role }) => (
       <a
         href={href(`careers/${role.slug}/`)}
-        class="bento-cell group relative flex flex-col justify-between p-4 transition hover:bg-slate-50"
+        class="bento-cell group relative flex flex-col justify-between p-4 transition hover:bg-slate-50/90"
       >
-        <span class={`absolute top-0 left-0 right-0 h-[2.5px] ${accent} opacity-80 transition group-hover:opacity-100`} aria-hidden="true"></span>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600">{tag}</span>
-          <span class="rounded-md bg-teal-50 px-1.5 py-0.5 font-mono-code text-[11px] font-extrabold text-teal-700">
-            {role.scores.opportunity}
-          </span>
+        <span class={`absolute top-0 left-0 right-0 h-[2.5px] ${accent} opacity-85 transition group-hover:opacity-100`} aria-hidden="true"></span>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600">{tag}</span>
+            <span class="rounded-md border border-teal-200/70 bg-teal-50 px-1.5 py-0.5 font-mono-code text-[10.5px] font-extrabold text-teal-800">
+              {role.scores.opportunity}
+            </span>
+          </div>
+          <div class="mt-1.5 font-display text-sm font-extrabold text-slate-950 group-hover:text-teal-700 line-clamp-1">
+            {role.title}
+          </div>
+          <div class="mt-0.5 text-[11px] text-slate-500 truncate">{role.sector}</div>
         </div>
-        <div class="mt-2 font-display text-sm font-extrabold text-slate-950 group-hover:text-teal-700 truncate">
-          {role.title}
-        </div>
-        <div class="mt-1.5 flex items-center justify-between font-mono-code text-xs tabular-nums">
+        <div class="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 font-mono-code text-xs tabular-nums">
           <span class="text-slate-500">
             {formatLPA(role.lpa_entry)} → <strong class="text-slate-950">{formatLPA(role.lpa_mid)}</strong> → {formatLPA(role.lpa_senior)}
           </span>
-          <span class="font-bold text-emerald-700">▲ {formatSignedPct(role.india_growth_pct)}</span>
+          <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700">
+            ▲ {formatSignedPct(role.india_growth_pct)}
+          </span>
         </div>
       </a>
     ))}
