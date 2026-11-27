@@ -68,10 +68,67 @@ export interface FullIndiaCareer extends IndiaCareer {
   }[];
 }
 
+export interface SnapshotSource {
+  id: string;
+  name: string;
+  full_name: string;
+  period: string;
+  reference_period: string;
+  signal_type: string;
+  url: string;
+  license: string;
+}
+
+export interface NationalSnapshot {
+  scope: string;
+  reference_period: string;
+  short_period: string;
+  updated_note: string;
+  sources: {
+    plfs: SnapshotSource;
+    naukri: SnapshotSource;
+    jobspiq: SnapshotSource;
+  };
+  plfs: {
+    scope: string;
+    reference_period: string;
+    unemployment_15plus_pct: number;
+    unemployment_sep_2026_pct: number;
+    unemployment_oct_2025_pct: number;
+    working_share_15plus_pct: number;
+    working_share_sep_2026_pct: number;
+    lfpr_15plus_pct: number;
+    youth_unemployment_15_29_pct: number;
+    youth_unemployment_rural_pct: number;
+    youth_unemployment_urban_pct: number;
+    unemployment_timeline: { label: string; value: number }[];
+  };
+  naukri_jobspeak: {
+    label: string;
+    signal_type: string;
+    reference_period: string;
+    index_value: number;
+    yoy_pct: number;
+    mom_pct: number;
+    sector_yoy: { sector: string; yoy_pct: number }[];
+  };
+  jobspiq_remote: {
+    label: string;
+    signal_type: string;
+    reference_period: string;
+    sample_postings: number;
+    fully_remote_pct: number;
+    hybrid_pct: number;
+    onsite_or_other_pct: number;
+  };
+}
+
 export interface SiteMeta {
   site_name: string;
   tagline: string;
   country: string;
+  scope?: string;
+  reference_period?: string;
   currency: string;
   generated_at: string;
   snapshot_date: string;
@@ -85,9 +142,21 @@ export interface SiteMeta {
     ai_resilience: number;
     accessibility: number;
   };
+  national_snapshot: NationalSnapshot;
   india_benchmarks: {
     median_mid_lpa: number;
     avg_growth_pct: number;
+    plfs_unemp_15plus_pct?: number;
+    plfs_working_share_15plus_pct?: number;
+    plfs_lfpr_15plus_pct?: number;
+    plfs_youth_unemp_15_29_pct?: number;
+    plfs_youth_rural_pct?: number;
+    plfs_youth_urban_pct?: number;
+    naukri_jobspeak_index?: number;
+    naukri_jobspeak_yoy_pct?: number;
+    jobspiq_remote_pct?: number;
+    jobspiq_hybrid_pct?: number;
+    jobspiq_sample_postings?: number;
     gdp_growth_pct: number | null;
     gdp_year: string | null;
     ict_exports_pct: number | null;

@@ -52,6 +52,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
   const drawerRef = useRef<HTMLDialogElement | null>(null);
 
   const [terminalView, setTerminalView] = useState<'matrix' | 'heatmap'>('matrix');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [intent, setIntent] = useState<string>('all');
   const [sector, setSector] = useState<string>('ALL');
   const [hub, setHub] = useState<string>('ALL');
@@ -63,6 +64,13 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
   const [listTab, setListTab] = useState<'winners' | 'declining'>('winners');
   const [listLayout, setListLayout] = useState<'cards' | 'tape'>('cards');
   const [drawerCareer, setDrawerCareer] = useState<(IndiaCareer & { dynamicScore: number; dynamicRank: number }) | null>(null);
+
+  // Default to thumb-friendly Market Heatmap on phones (<768px); desktop keeps Quadrant Matrix
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setTerminalView('heatmap');
+    }
+  }, []);
 
   const aiCategories = [
     'AI Tailwind',
@@ -97,7 +105,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
     const counts = new Map<string, number>();
     catalog.forEach((c) => c.hiring_hubs.forEach((h) => counts.set(h, (counts.get(h) || 0) + 1)));
     return [
-      { value: 'ALL', label: 'All 7 Hubs', count: catalog.length },
+      { value: 'ALL', label: 'All India', count: catalog.length },
       ...Array.from(counts.entries())
         .sort((a, b) => b[1] - a[1])
         .map(([k, count]) => ({ value: k, label: k, count })),
@@ -349,20 +357,10 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
         {
           animationDuration: 360,
           grid: isMobile
-            ? { left: 42, right: 14, top: 58, bottom: 44 }
+            ? { left: 42, right: 14, top: 34, bottom: 44 }
             : { left: 66, right: 24, top: 64, bottom: 52 },
           legend: isMobile
-            ? {
-                type: 'scroll',
-                top: 0,
-                left: 0,
-                right: 0,
-                itemGap: 10,
-                itemWidth: 8,
-                itemHeight: 8,
-                pageIconSize: 11,
-                textStyle: { color: textColor, fontSize: 10.5, fontWeight: 600 },
-              }
+            ? { show: false }
             : {
                 top: 6,
                 left: 'center',
@@ -471,7 +469,8 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
     return [...scoredCatalog].filter((c) => c.india_growth_pct < 0).sort((a, b) => a.india_growth_pct - b.india_growth_pct);
   }, [filtered, scoredCatalog, listTab]);
 
-  const hasCustomFilter = intent !== 'all' || sector !== 'ALL' || hub !== 'ALL' || stream !== 'ALL' || aiFilter !== 'ALL';
+  const activeFilterCount = [sector !== 'ALL', hub !== 'ALL', stream !== 'ALL', aiFilter !== 'ALL'].filter(Boolean).length;
+  const hasCustomFilter = intent !== 'all' || activeFilterCount > 0;
 
   const drawerInHand = useMemo(
     () => (drawerCareer ? estimateIndiaInHand(drawerCareer.lpa_mid) : null),
@@ -498,30 +497,30 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
         ))}
       </div>
 
-      {/* Flagship Pure-White 2-Mode Market Terminal (Quadrant Matrix + Finviz Market Heatmap) */}
-      <section className="surface-card p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Flagship Pure-White 2-Mode Market Terminal (Phone Defaults Heatmap · Desktop Defaults Quadrant Matrix) */}
+      <section className="surface-card p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3.5">
           <div>
             <div className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full bg-teal-600"></span>
-              <span className="font-mono-code text-[10.5px] font-bold uppercase tracking-widest text-teal-700">
-                jobmarket Terminal · India 2026–2035
+              <span className="font-mono-code text-[10px] sm:text-[10.5px] font-bold uppercase tracking-widest text-teal-700">
+                All-India Career Terminal · 2026–2035
               </span>
             </div>
-            <h2 className="mt-1 font-display text-xl font-extrabold text-slate-950 sm:text-2xl">
+            <h2 className="mt-1 font-display text-lg font-extrabold text-slate-950 sm:text-2xl">
               {terminalView === 'matrix'
-                ? 'India Career Opportunity Matrix'
-                : 'India Career Market Heatmap'}
+                ? 'All-India Career Opportunity Matrix'
+                : 'All-India Career Market Heatmap'}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              Showing <strong className="text-slate-950 tabular-nums">{filtered.length}</strong> of {catalog.length} India careers ·{' '}
+              Showing <strong className="text-slate-950 tabular-nums">{filtered.length}</strong> of {catalog.length} All-India careers ·{' '}
               {terminalView === 'matrix'
-                ? 'Bubble size = annual hiring volume · Click any bubble to inspect.'
-                : 'Grouped by sector & colored by 5–10 yr demand velocity · Click any tile to inspect.'}
+                ? 'Bubble size = hiring scale · Tap any bubble to inspect.'
+                : 'Grouped by sector & colored by velocity · Tap any tile to inspect.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full sm:w-auto flex-wrap items-center justify-between sm:justify-end gap-2">
             {/* 2-Mode Terminal Switcher */}
             <div
               role="tablist"
@@ -567,32 +566,54 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
               </button>
             </div>
 
-            {hasCustomFilter && (
+            <div className="flex items-center gap-1.5">
+              {hasCustomFilter && (
+                <button
+                  type="button"
+                  onClick={() => applyIntent('all')}
+                  className="rounded-xl border border-orange-200 bg-orange-50 px-2.5 py-2 text-[11px] sm:text-xs font-bold text-orange-700 hover:bg-orange-100 cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => applyIntent('all')}
-                className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-bold text-orange-700 hover:bg-orange-100 cursor-pointer"
+                onClick={() => setShowSliders((s) => !s)}
+                className={`rounded-xl border px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+                  showSliders
+                    ? 'border-teal-600 bg-teal-50 text-teal-800'
+                    : 'border-slate-300 bg-white text-slate-800 hover:border-teal-600'
+                }`}
               >
-                Reset
+                {showSliders ? 'Weights ▲' : 'Weights ⚙'}
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowSliders((s) => !s)}
-              className={`rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
-                showSliders
-                  ? 'border-teal-600 bg-teal-50 text-teal-800'
-                  : 'border-slate-300 bg-white text-slate-800 hover:border-teal-600'
-              }`}
-            >
-              {showSliders ? 'Hide Weights ▲' : 'Weights ⚙'}
-            </button>
+            </div>
           </div>
         </div>
 
-        {/* Crisp Light Recessed Filter Control Well */}
-        <div className="control-well p-3 space-y-3">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Crisp Light Recessed Filter Control Well (Collapsible on Phone · Always Open on Tablet/Desktop) */}
+        <div className="control-well p-2.5 sm:p-3 space-y-2.5 sm:space-y-3">
+          {/* Mobile Compact Accordion Trigger */}
+          <div className="flex sm:hidden items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((o) => !o)}
+              aria-expanded={mobileFiltersOpen}
+              className="flex flex-1 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <span>Filter All India Roles</span>
+                {activeFilterCount > 0 && (
+                  <span className="rounded-full bg-teal-700 px-1.5 py-0.5 font-mono-code text-[10px] text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </span>
+              <span className="text-slate-500">{mobileFiltersOpen ? 'Hide ▲' : 'Filters ▾'}</span>
+            </button>
+          </div>
+
+          <div className={`${mobileFiltersOpen ? 'grid' : 'hidden'} sm:grid grid-cols-1 gap-2 sm:gap-2.5 sm:grid-cols-2 lg:grid-cols-4`}>
             <CustomFilterSelect
               label="Sector"
               value={sector}
@@ -604,10 +625,10 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
               }}
             />
             <CustomFilterSelect
-              label="Hub"
+              label="Region"
               value={hub}
               options={hubOptions}
-              allLabel="All 7 Hubs"
+              allLabel="All India"
               onChange={(v) => {
                 setIntent('all');
                 setHub(v);
@@ -635,7 +656,7 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
             />
           </div>
 
-          <div className="pill-scroller items-center gap-1.5 border-t border-slate-200/80 pt-2.5">
+          <div className="pill-scroller items-center gap-1.5 border-t border-slate-200/80 pt-2">
             <span className="font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mr-1">
               Rank Lens:
             </span>
@@ -688,11 +709,25 @@ export default function OpportunityMatrix({ catalog, meta, base }: Props) {
 
         {/* Active Terminal Visualization */}
         {terminalView === 'matrix' ? (
-          <div
-            ref={chartContainerRef}
-            className="h-[370px] w-full sm:h-[515px]"
-            aria-label="India Career Opportunity Matrix interactive scatter plot"
-          />
+          <div className="space-y-2">
+            {/* Wrap-proof crisp HTML legend for phone viewports (< 600px) */}
+            <div className="flex sm:hidden flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-slate-200 bg-slate-50/75 px-3 py-2 text-[10.5px] font-semibold text-slate-700">
+              {aiCategories.map((cat) => (
+                <span key={cat} className="inline-flex items-center gap-1.5">
+                  <span
+                    className="h-2 w-2 rounded-full shrink-0"
+                    style={{ backgroundColor: getAICategoryColor(cat) }}
+                  />
+                  <span>{cat}</span>
+                </span>
+              ))}
+            </div>
+            <div
+              ref={chartContainerRef}
+              className="h-[340px] w-full sm:h-[515px]"
+              aria-label="All-India Career Opportunity Matrix interactive scatter plot"
+            />
+          </div>
         ) : (
           <MarketHeatmap careers={filtered} onSelect={openQuickDrawer} />
         )}

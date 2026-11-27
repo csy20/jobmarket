@@ -50,6 +50,28 @@ class IndiaCatalogCareer(BaseModel):
     hot_tech: list[str]
 
 
+class SnapshotSourceModel(BaseModel):
+    id: str
+    name: str
+    full_name: str
+    period: str
+    reference_period: str
+    signal_type: str
+    url: str
+    license: str
+
+
+class NationalSnapshotModel(BaseModel):
+    scope: str
+    reference_period: str
+    short_period: str
+    updated_note: str
+    sources: dict[str, SnapshotSourceModel]
+    plfs: dict[str, Any]
+    naukri_jobspeak: dict[str, Any]
+    jobspiq_remote: dict[str, Any]
+
+
 def validate_outputs(
     catalog: list[dict[str, Any]],
     meta: dict[str, Any],
@@ -68,6 +90,10 @@ def validate_outputs(
             raise ValueError(f"Duplicate slug: {c.slug}")
         seen.add(c.slug)
 
+    if not meta.get("national_snapshot") or not trends.get("national_snapshot"):
+        raise ValueError("Missing verified All-India national_snapshot in meta/trends")
+    NationalSnapshotModel.model_validate(meta["national_snapshot"])
+
     if not trends.get("worldbank_india"):
         raise ValueError("Missing World Bank India series")
     if len(trends.get("india_hubs", [])) < 5:
@@ -77,6 +103,7 @@ def validate_outputs(
 
     print(
         f"[validate] PASSED: {len(catalog)} India careers, "
+        f"All-India {meta['national_snapshot']['reference_period']} snapshot, "
         f"{len(trends['worldbank_india'])} World Bank IND series, "
         f"{len(trends['india_hubs'])} Indian hiring hubs."
     )

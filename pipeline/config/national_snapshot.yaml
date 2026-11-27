@@ -1,0 +1,82 @@
+# Verified All-India National Job Market Snapshot — October 2026
+# Single source of truth ingested by pipeline/run_pipeline.py & validated by pipeline/validate.py
+
+scope: "All India"
+reference_period: "October 2026"
+short_period: "Oct 2026"
+updated_note: "Verified All-India October 2026 national snapshot across official MoSPI PLFS household survey, Naukri JobSpeak platform hiring index, and Jobspiq tech posting sample."
+
+sources:
+  plfs:
+    id: "plfs"
+    name: "MoSPI PLFS"
+    full_name: "Ministry of Statistics & Programme Implementation — Periodic Labour Force Survey (PLFS)"
+    period: "Oct 2026"
+    reference_period: "October 2026"
+    signal_type: "Official national household survey"
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3"
+    license: "Government of India / PIB Public Release"
+  naukri:
+    id: "naukri"
+    name: "Naukri JobSpeak"
+    full_name: "Naukri JobSpeak White-Collar Hiring Index (Info Edge)"
+    period: "Oct 2026"
+    reference_period: "October 2026"
+    signal_type: "Platform hiring index"
+    url: "https://www.infoedgeindia.com/pdfs/News_Events_pdfs/Naukri-Jobspeak-October-2026.pdf"
+    license: "Public Research Report Attribution"
+  jobspiq:
+    id: "jobspiq"
+    name: "Jobspiq"
+    full_name: "Jobspiq State of Tech Hiring Report"
+    period: "Oct 2026"
+    reference_period: "October 2026"
+    signal_type: "Share of posting sample"
+    url: "https://jobspiq.in/blog/state-of-tech-hiring-2026-10"
+    license: "Public Research Attribution"
+
+plfs:
+  scope: "All India"
+  reference_period: "October 2026"
+  unemployment_15plus_pct: 4.9
+  unemployment_sep_2026_pct: 5.0
+  unemployment_oct_2025_pct: 5.2
+  working_share_15plus_pct: 53.0
+  working_share_sep_2026_pct: 52.7
+  lfpr_15plus_pct: 55.7
+  youth_unemployment_15_29_pct: 14.7
+  youth_unemployment_rural_pct: 13.0
+  youth_unemployment_urban_pct: 18.3
+  unemployment_timeline:
+    - label: "Oct 2025"
+      value: 5.2
+    - label: "Sep 2026"
+      value: 5.0
+    - label: "Oct 2026"
+      value: 4.9
+
+naukri_jobspeak:
+  label: "Naukri JobSpeak White-Collar Hiring Index"
+  signal_type: "Platform hiring index"
+  reference_period: "October 2026"
+  index_value: 2836
+  yoy_pct: 14.0
+  mom_pct: -7.1
+  sector_yoy:
+    - sector: "Automotive"
+      yoy_pct: 36.0
+    - sector: "AI / ML"
+      yoy_pct: 32.0
+    - sector: "Overall Index"
+      yoy_pct: 14.0
+    - sector: "IT / Software Services"
+      yoy_pct: 5.0
+
+jobspiq_remote:
+  label: "Remote & Hybrid Tech Hiring"
+  signal_type: "Share of posting sample"
+  reference_period: "October 2026"
+  sample_postings: 120670
+  fully_remote_pct: 12.0
+  hybrid_pct: 5.9
+  onsite_or_other_pct: 82.1

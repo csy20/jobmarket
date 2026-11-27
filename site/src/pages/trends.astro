@@ -9,29 +9,29 @@ import type { SiteMeta } from '../lib/types';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="India Hiring Hubs, Official Map & Macro Trends" activeNav="trends">
-  <header class="stage-hero mb-6 p-6 sm:p-7">
+<BaseLayout title="All-India Hiring Map, Oct 2026 PLFS & Macro Trends" activeNav="trends">
+  <header class="stage-hero mb-6 p-5 sm:p-7">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="space-y-2 max-w-2xl">
         <span class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono-code text-[10.5px] font-bold uppercase tracking-wider text-teal-800">
           <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-          jobmarket Geo &amp; Macro · World Bank IND
+          All India · Oct 2026 Verified Pulse &amp; Map
         </span>
         <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-          India Hiring Hubs, Live Macro &amp; <span class="font-editorial text-[1.12em] font-normal text-orange-600">Skills.</span>
+          All-India Map, Verified Pulse &amp; <span class="font-editorial text-[1.12em] font-normal text-orange-600">Macro.</span>
         </h1>
         <p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
-          Explore India&apos;s 7 career corridors on the official Survey of India political map, inspect 10-year World Bank labor indicators, and compare Product/GCC vs. IT Services pay.
+          Starts at the All-India national view on the official Survey of India political map—with October 2026 MoSPI PLFS rural/urban data, Naukri JobSpeak platform hiring index, Jobspiq remote tech shares, and 7 metro corridors.
         </p>
       </div>
       <div class="flex items-center gap-2.5 font-mono-code text-xs tabular-nums">
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-center">
-          <div class="text-[9.5px] uppercase text-emerald-700">IND GDP</div>
-          <div class="text-base font-extrabold text-emerald-800">{meta.india_benchmarks.gdp_growth_pct}%</div>
+        <div class="rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-center">
+          <div class="text-[9.5px] uppercase text-teal-700">PLFS Unemp</div>
+          <div class="text-base font-extrabold text-teal-900">{meta.national_snapshot.plfs.unemployment_15plus_pct.toFixed(1)}%</div>
         </div>
         <div class="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2 text-center">
-          <div class="text-[9.5px] uppercase text-orange-700">Hubs</div>
-          <div class="text-base font-extrabold text-orange-700">7 Cities</div>
+          <div class="text-[9.5px] uppercase text-orange-700">JobSpeak</div>
+          <div class="text-base font-extrabold text-orange-700">{meta.national_snapshot.naukri_jobspeak.index_value.toLocaleString('en-IN')}</div>
         </div>
       </div>
     </div>

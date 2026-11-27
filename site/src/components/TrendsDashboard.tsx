@@ -3,6 +3,7 @@ import echarts, { ensureEcharts } from '../lib/echarts';
 import type { SiteMeta } from '../lib/types';
 import { formatHiringK, formatLPA, formatSignedPct, withBase } from '../lib/format';
 import IndiaHubMap from './IndiaHubMap';
+import NationalPulseSection from './NationalPulseSection';
 
 interface Props {
   trends: any;
@@ -18,9 +19,12 @@ function isDarkMode(): boolean {
 export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
   const wbChartRef = useRef<HTMLDivElement | null>(null);
   const divergeChartRef = useRef<HTMLDivElement | null>(null);
+  const plfsYouthChartRef = useRef<HTMLDivElement | null>(null);
   const wbInstance = useRef<echarts.ECharts | null>(null);
   const divergeInstance = useRef<echarts.ECharts | null>(null);
+  const plfsYouthInstance = useRef<echarts.ECharts | null>(null);
 
+  const snap = trends.national_snapshot || meta.national_snapshot;
   const wbKeys = Object.keys(trends.worldbank_india || {});
   const [selectedTab, setSelectedTab] = useState<string>('workforce_shift');
   const [dark, setDark] = useState(false);
@@ -259,10 +263,92 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
     return () => window.removeEventListener('resize', onResize);
   }, [divergingRows, dark, base]);
 
+  // 2b. Verified October 2026 PLFS Rural vs Urban Youth & Monthly Unemployment Chart
+  useEffect(() => {
+    if (!plfsYouthChartRef.current || !snap?.plfs) return;
+    if (!plfsYouthInstance.current) {
+      plfsYouthInstance.current = ensureEcharts().init(plfsYouthChartRef.current);
+    }
+
+    const p = snap.plfs;
+    const renderPlfs = () => {
+      const isMobile = (plfsYouthChartRef.current?.clientWidth || 500) < 420;
+      plfsYouthInstance.current?.setOption({
+        animationDuration: 360,
+        grid: isMobile
+          ? { left: 40, right: 16, top: 24, bottom: 38 }
+          : { left: 48, right: 20, top: 26, bottom: 36 },
+        tooltip: {
+          trigger: 'axis',
+          confine: true,
+          axisPointer: { type: 'shadow' },
+          backgroundColor: '#ffffff',
+          borderColor: '#cbd5e1',
+          textStyle: { color: '#09090b', fontSize: 12 },
+          formatter: (params: any) => {
+            const item = params[0];
+            if (!item) return '';
+            return `<strong>${item.name}</strong><br/>Rate: <strong>${item.value}%</strong><br/><span style="color:#64748b;font-size:11px;">MoSPI PLFS · Oct 2026</span>`;
+          },
+        },
+        xAxis: {
+          type: 'category',
+          data: [
+            'Oct 25\n(15+)',
+            'Sep 26\n(15+)',
+            'Oct 26\n(15+)',
+            'Rural Youth\n(15–29)',
+            'All Youth\n(15–29)',
+            'Urban Youth\n(15–29)',
+          ],
+          axisLabel: { color: '#475569', fontSize: isMobile ? 9.5 : 11, interval: 0 },
+          axisLine: { lineStyle: { color: '#cbd5e1' } },
+        },
+        yAxis: {
+          type: 'value',
+          max: 22,
+          axisLabel: { color: '#64748b', fontSize: 10.5, formatter: (v: number) => `${v}%` },
+          splitLine: { lineStyle: { color: '#e2e8f0' } },
+        },
+        series: [
+          {
+            type: 'bar',
+            barWidth: isMobile ? 22 : 34,
+            label: {
+              show: true,
+              position: 'top',
+              formatter: '{c}%',
+              fontSize: isMobile ? 10 : 11,
+              fontWeight: 700,
+              color: '#09090b',
+            },
+            data: [
+              { value: p.unemployment_oct_2025_pct, itemStyle: { color: '#94a3b8', borderRadius: [6, 6, 0, 0] } },
+              { value: p.unemployment_sep_2026_pct, itemStyle: { color: '#64748b', borderRadius: [6, 6, 0, 0] } },
+              { value: p.unemployment_15plus_pct, itemStyle: { color: '#0f766e', borderRadius: [6, 6, 0, 0] } },
+              { value: p.youth_unemployment_rural_pct, itemStyle: { color: '#14b8a6', borderRadius: [6, 6, 0, 0] } },
+              { value: p.youth_unemployment_15_29_pct, itemStyle: { color: '#0f172a', borderRadius: [6, 6, 0, 0] } },
+              { value: p.youth_unemployment_urban_pct, itemStyle: { color: '#ea580c', borderRadius: [6, 6, 0, 0] } },
+            ],
+          },
+        ],
+      });
+    };
+
+    renderPlfs();
+    const onResize = () => {
+      renderPlfs();
+      plfsYouthInstance.current?.resize();
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [snap]);
+
   useEffect(() => {
     return () => {
       wbInstance.current?.dispose();
       divergeInstance.current?.dispose();
+      plfsYouthInstance.current?.dispose();
     };
   }, []);
 
@@ -281,16 +367,60 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
   const activeWbSingle = selectedTab !== 'workforce_shift' ? trends.worldbank_india?.[selectedTab] : null;
 
   return (
-    <div className="space-y-8">
-      {/* 1. Interactive SVG India Metro Corridor Map + City Spotlight */}
-      <IndiaHubMap hubs={trends.india_hubs || []} base={base} />
+    <div className="space-y-6 sm:space-y-8">
+      {/* 1. Official All-India Political Map (Defaults to All India · Click Any State or 7 Hubs) */}
+      <IndiaHubMap
+        hubs={trends.india_hubs || []}
+        snapshot={snap}
+        topNationalRoles={(trends.fastest_growing || []).slice(0, 4).map((r: any) => ({
+          slug: r.slug,
+          title: r.title,
+          lpa_mid: r.lpa_mid,
+          score: r.scores?.opportunity || 80,
+        }))}
+        totalCareerCount={meta.career_count}
+        base={base}
+      />
 
-      {/* 2. Live World Bank India 10-Year Macro Series */}
-      <section className="surface-card p-5 sm:p-6 space-y-4">
+      {/* 2. Verified October 2026 All-India National Snapshot + Rural/Urban PLFS Chart */}
+      {snap && (
+        <div className="space-y-6">
+          <NationalPulseSection snapshot={snap} />
+
+          <section className="surface-card p-4 sm:p-6 space-y-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-teal-700">
+                  All-India Household Survey · Rural vs. Urban Breakdown
+                </span>
+                <h2 className="mt-0.5 text-lg font-extrabold text-slate-950">
+                  PLFS Unemployment Progression (15+) &amp; Youth Rural/Urban Gap (15–29)
+                </h2>
+              </div>
+              <a
+                href={snap.sources.plfs.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono-code text-[10.5px] font-bold text-teal-800 hover:bg-teal-100"
+              >
+                MoSPI PLFS · Oct 2026 ↗
+              </a>
+            </div>
+            <div
+              ref={plfsYouthChartRef}
+              className="h-[250px] sm:h-[280px] w-full"
+              aria-label="MoSPI PLFS October 2026 All-India unemployment trend and rural vs urban youth unemployment bar chart"
+            />
+          </section>
+        </div>
+      )}
+
+      {/* 3. Long-Run Structural Context: Live World Bank India 10-Year Series */}
+      <section className="surface-card p-4 sm:p-6 space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-              Live World Bank Open Data API · India (IND) 10-Year Series
+              Long-Run Structural Context · World Bank India (IND) 2016–2025
             </span>
             <h2 className="mt-0.5 text-xl font-extrabold text-[var(--text-primary)]">
               {selectedTab === 'workforce_shift'
@@ -329,16 +459,22 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
           </div>
         </div>
 
-        <div ref={wbChartRef} className="h-[300px] w-full" aria-label="Live World Bank India 10-year macro chart" />
+        <div ref={wbChartRef} className="h-[280px] sm:h-[300px] w-full" aria-label="Live World Bank India 10-year macro chart" />
 
-        {/* Hairline Bento Policy Highlights */}
+        {/* Verified Highlights Hairline Bento */}
         <div className="bento-hairline grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {(trends.india_highlights || []).map((h: any) => (
             <div key={h.label} className="bento-cell p-4 space-y-1">
               <div className="text-[11px] font-semibold text-[var(--text-secondary)]">{h.label}</div>
               <div className="font-display text-lg font-extrabold text-[var(--text-primary)]">{h.value}</div>
               <div className="text-[11px] leading-snug text-[var(--text-secondary)]">{h.sub}</div>
-              <div className="pt-1 text-[10px] font-mono-code text-[var(--accent-primary)]">{h.source}</div>
+              {h.url ? (
+                <a href={h.url} target="_blank" rel="noopener noreferrer" className="inline-block pt-1 text-[10px] font-mono-code font-semibold text-[var(--accent-primary)] hover:underline">
+                  {h.source} ↗
+                </a>
+              ) : (
+                <div className="pt-1 text-[10px] font-mono-code text-[var(--accent-primary)]">{h.source}</div>
+              )}
             </div>
           ))}
         </div>

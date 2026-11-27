@@ -22,7 +22,43 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     </header>
 
     <section class="surface-card p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">1. Authoritative India &amp; Global Sources</h2>
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">1. Verified October 2026 National Snapshot — How to Read Each Signal</h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
+        <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4 space-y-1.5">
+          <div class="font-mono-code text-[10px] font-bold uppercase text-teal-800">Official Household Survey</div>
+          <div class="font-bold text-slate-950">MoSPI PLFS · Oct 2026</div>
+          <p class="leading-relaxed text-slate-600">
+            All-India ages 15+ unemployment (<strong>4.9%</strong>), working share (<strong>53.0%</strong>), LFPR (<strong>55.7%</strong>), and ages 15–29 youth unemployment (<strong>14.7%</strong> overall; <strong>13.0%</strong> rural vs. <strong>18.3%</strong> urban).
+          </p>
+          <a href={meta.national_snapshot.sources.plfs.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-teal-700 hover:underline">
+            PIB Press Release ↗
+          </a>
+        </div>
+        <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-4 space-y-1.5">
+          <div class="font-mono-code text-[10px] font-bold uppercase text-orange-700">Platform Hiring Index</div>
+          <div class="font-bold text-slate-950">Naukri JobSpeak · Oct 2026</div>
+          <p class="leading-relaxed text-slate-600">
+            White-collar recruitment activity index (<strong>2,836</strong>; +14% YoY, -7.1% vs Sep) with sector movers (Automotive +36%, AI/ML +32%, IT/Software +5% YoY). Tracks formal portal demand, not total national jobs.
+          </p>
+          <a href={meta.national_snapshot.sources.naukri.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-orange-700 hover:underline">
+            JobSpeak Oct 2026 PDF ↗
+          </a>
+        </div>
+        <div class="rounded-xl border border-sky-200 bg-sky-50/50 p-4 space-y-1.5">
+          <div class="font-mono-code text-[10px] font-bold uppercase text-sky-800">Share of Posting Sample</div>
+          <div class="font-bold text-slate-950">Jobspiq · Oct 2026</div>
+          <p class="leading-relaxed text-slate-600">
+            <strong>12.0%</strong> fully remote and <strong>5.9%</strong> hybrid shares measured specifically across Jobspiq&apos;s sample of <strong>120,670</strong> tracked tech postings.
+          </p>
+          <a href={meta.national_snapshot.sources.jobspiq.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-sky-800 hover:underline">
+            Jobspiq Oct 2026 Report ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-card p-6 space-y-4">
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">2. Complete Source Registry</h2>
       <div class="space-y-3">
         {meta.data_sources.map((src) => (
           <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-4 space-y-1.5">
@@ -41,7 +77,7 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     </section>
 
     <section class="surface-card p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">2. Transparent Opportunity Score (0–100)</h2>
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">3. Transparent Opportunity Score (0–100)</h2>
       <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
         All 5 sub-scores are percentile-normalized across our {meta.career_count} Indian careers so you can drag custom sliders on the homepage and verify exactly how rankings change:
       </p>
@@ -70,7 +106,7 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     </section>
 
     <section class="surface-card p-6 space-y-3">
-      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">3. Honest India Market Caveats</h2>
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">4. Honest India Market Caveats</h2>
       <ul class="list-disc pl-5 space-y-2 text-xs leading-relaxed text-[var(--text-secondary)]">
         <li><strong class="text-[var(--text-primary)]">Bimodal Indian Pay Distribution:</strong> Tech, analytics, and engineering roles exhibit a wide spread between Tier-1 product/GCC firms (1.5x–2.2x higher) and mass IT services or Tier-3 local employers. Always check the <em>GCC / Product Premium</em> note on each dossier.</li>
         <li><strong class="text-[var(--text-primary)]">Live Adzuna India Automation:</strong> Adding free <code>ADZUNA_APP_ID</code> and <code>ADZUNA_APP_KEY</code> in GitHub Actions Secrets automatically activates weekly live Adzuna India (<code>in</code>) job counts and INR salary histograms.</li>
@@ -78,7 +114,7 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     </section>
 
     <section class="surface-card p-6 space-y-3">
-      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">4. Open JSON Downloads</h2>
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">5. Open JSON Downloads</h2>
       <div class="flex flex-wrap gap-2.5 text-xs font-bold">
         <a href={href('data/catalog.json')} target="_blank" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 hover:border-[var(--accent-primary)]">
           catalog.json ({meta.career_count} India careers) ↗

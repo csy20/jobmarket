@@ -51,6 +51,9 @@ def main() -> None:
     args = parser.parse_args()
 
     cfg = yaml.safe_load((PIPELINE_DIR / "config" / "india_careers.yaml").read_text(encoding="utf-8"))
+    national_snapshot = yaml.safe_load(
+        (PIPELINE_DIR / "config" / "national_snapshot.yaml").read_text(encoding="utf-8")
+    )
 
     print("[1/5] Loading O*NET 31.0 standardized skills, software & tasks...")
     onet = load_onet_data(RAW_DIR, force_download=args.force_download)
@@ -273,6 +276,9 @@ def main() -> None:
 
     trends_payload = {
         "generated_at": now_iso,
+        "scope": national_snapshot["scope"],
+        "reference_period": national_snapshot["reference_period"],
+        "national_snapshot": national_snapshot,
         "worldbank_india": india_macro["worldbank_series"],
         "india_highlights": india_macro["india_highlights"],
         "india_hubs": india_hubs_summary,
@@ -286,8 +292,10 @@ def main() -> None:
 
     meta_payload = {
         "site_name": "jobmarket",
-        "tagline": "India's Live Career & Future Market Opportunity Terminal (2026–2035)",
+        "tagline": "All-India Career & Job Market Intelligence (October 2026 Snapshot · 2026–2035 Outlook)",
         "country": "India",
+        "scope": national_snapshot["scope"],
+        "reference_period": national_snapshot["reference_period"],
         "currency": "INR",
         "generated_at": now_iso,
         "snapshot_date": today_str,
@@ -295,9 +303,21 @@ def main() -> None:
         "sector_count": len(sector_summary),
         "hub_count": len(india_hubs_summary),
         "default_weights": cfg["default_weights"],
+        "national_snapshot": national_snapshot,
         "india_benchmarks": {
             "median_mid_lpa": round(sorted(c["lpa_mid"] for c in catalog)[len(catalog) // 2], 1),
             "avg_growth_pct": round(sum(c["india_growth_pct"] for c in catalog) / len(catalog), 1),
+            "plfs_unemp_15plus_pct": national_snapshot["plfs"]["unemployment_15plus_pct"],
+            "plfs_working_share_15plus_pct": national_snapshot["plfs"]["working_share_15plus_pct"],
+            "plfs_lfpr_15plus_pct": national_snapshot["plfs"]["lfpr_15plus_pct"],
+            "plfs_youth_unemp_15_29_pct": national_snapshot["plfs"]["youth_unemployment_15_29_pct"],
+            "plfs_youth_rural_pct": national_snapshot["plfs"]["youth_unemployment_rural_pct"],
+            "plfs_youth_urban_pct": national_snapshot["plfs"]["youth_unemployment_urban_pct"],
+            "naukri_jobspeak_index": national_snapshot["naukri_jobspeak"]["index_value"],
+            "naukri_jobspeak_yoy_pct": national_snapshot["naukri_jobspeak"]["yoy_pct"],
+            "jobspiq_remote_pct": national_snapshot["jobspiq_remote"]["fully_remote_pct"],
+            "jobspiq_hybrid_pct": national_snapshot["jobspiq_remote"]["hybrid_pct"],
+            "jobspiq_sample_postings": national_snapshot["jobspiq_remote"]["sample_postings"],
             "gdp_growth_pct": (wb_s.get("gdp_growth_pct") or {}).get("latest_value"),
             "gdp_year": (wb_s.get("gdp_growth_pct") or {}).get("latest_year"),
             "ict_exports_pct": (wb_s.get("ict_exports_share_pct") or {}).get("latest_value"),
@@ -309,18 +329,32 @@ def main() -> None:
         "live_postings_sampled": live_pulse["total_live_postings_sampled"],
         "data_sources": [
             {
-                "name": "World Bank Open Data — India (IND) 10-Year Macro & Labor Indicators",
+                "name": "MoSPI Periodic Labour Force Survey (PLFS) — All-India Monthly Bulletin",
+                "vintage": "October 2026 (Official National Household Survey)",
+                "url": national_snapshot["sources"]["plfs"]["url"],
+                "license": "Government of India / PIB Public Release",
+                "role": "Primary All-India ages 15+ unemployment (4.9%), share of people working (53.0%), labour force participation (55.7%), and ages 15–29 youth unemployment (14.7% overall; 13.0% rural vs 18.3% urban).",
+            },
+            {
+                "name": "Naukri JobSpeak — White-Collar Hiring Index",
+                "vintage": "October 2026 (Platform Hiring Index)",
+                "url": national_snapshot["sources"]["naukri"]["url"],
+                "license": "Public Research Report Attribution",
+                "role": "Platform hiring index (2,836 in Oct 2026; +14% YoY, -7.1% vs Sep) tracking formal white-collar recruitment across sectors (Automotive +36%, AI/ML +32%, IT/Software +5% YoY).",
+            },
+            {
+                "name": "Jobspiq — State of Tech Hiring India",
+                "vintage": "October 2026 (Share of 120,670 Posting Sample)",
+                "url": national_snapshot["sources"]["jobspiq"]["url"],
+                "license": "Public Research Attribution",
+                "role": "Work-mode shares of a 120,670 tracked tech job posting sample (12.0% fully remote, 5.9% hybrid, 82.1% on-site/unspecified).",
+            },
+            {
+                "name": "World Bank Open Data — India (IND) 10-Year Structural Macro Context",
                 "vintage": f"Live API series through {(wb_s.get('gdp_growth_pct') or {}).get('latest_year', '2025')}",
                 "url": "https://data.worldbank.org/country/india",
                 "license": "CC BY 4.0",
-                "role": "Official 10-year India GDP growth, unemployment, youth unemployment, services/industry/agriculture workforce transition, female LFPR & ICT service export share.",
-            },
-            {
-                "name": "MoSPI Periodic Labour Force Survey (PLFS), NASSCOM GCC & WEF Future of Jobs (India)",
-                "vintage": "2025–2026 India Country Releases",
-                "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
-                "license": "Public Research Attribution",
-                "role": "India headline labor trends, 2,100+ Global Capability Centre (GCC) demand drivers, and India fastest-growing vs. automation-exposed role taxonomy.",
+                "role": "Long-run 10-year context: India GDP growth, services/industry/agriculture workforce transition, female LFPR & ICT service export share.",
             },
             {
                 "name": "India Compensation Benchmarks (Michael Page India, AmbitionBox & Instahyre Synthesis)",
@@ -330,25 +364,11 @@ def main() -> None:
                 "role": "Fresher (0–2y), Mid-Career (3–6y), and Senior (7+y) ₹ Lakhs Per Annum (LPA) ranges plus Product/GCC vs. IT Services pay differentials.",
             },
             {
-                "name": "O*NET 31.0 Occupational Skills & Hot Technologies Database",
-                "vintage": "O*NET 31.0",
+                "name": "O*NET 31.0 Occupational Skills & BLS 2025–2035 Global Reference",
+                "vintage": "O*NET 31.0 · BLS 2025–2035",
                 "url": "https://www.onetcenter.org/database.html",
-                "license": "CC BY 4.0",
-                "role": "Standardized core skills, Hot & In-Demand software stacks, emerging tasks, and work-activity exposure indices mapped onto Indian career roles.",
-            },
-            {
-                "name": "U.S. BLS 2025–2035 Employment Projections (Global Structural Reference)",
-                "vintage": "2025–2035",
-                "url": "https://www.bls.gov/emp/tables.htm",
-                "license": "Public Domain",
-                "role": "Global 10-year trajectory benchmark and Table 1.12 economist AI/automation utilization notes cross-referenced per occupation.",
-            },
-            {
-                "name": "Live Hiring Feeds (Remotive, Arbeitnow & optional Adzuna India API)",
-                "vintage": f"Sampled {today_str} ({live_pulse['total_live_postings_sampled']} active postings)",
-                "url": "https://developer.adzuna.com/",
-                "license": "Public API Attribution",
-                "role": "Live skill demand buzz; supports automatic Adzuna India (`in`) live job counts & INR salary histograms via GitHub Secrets.",
+                "license": "CC BY 4.0 / Public Domain",
+                "role": "Standardized skills, Hot & In-Demand software stacks, work-activity indices, and Table 1.12 AI utilization notes mapped onto Indian career roles.",
             },
         ],
     }

@@ -1,10 +1,12 @@
 {
   "site_name": "jobmarket",
-  "tagline": "India's Live Career & Future Market Opportunity Terminal (2026–2035)",
+  "tagline": "All-India Career & Job Market Intelligence (October 2026 Snapshot · 2026–2035 Outlook)",
   "country": "India",
+  "scope": "All India",
+  "reference_period": "October 2026",
   "currency": "INR",
-  "generated_at": "2026-11-26T18:46:19.573095+00:00",
-  "snapshot_date": "2026-11-26",
+  "generated_at": "2026-11-27T15:12:07.133074+00:00",
+  "snapshot_date": "2026-11-27",
   "career_count": 69,
   "sector_count": 8,
   "hub_count": 7,
@@ -15,9 +17,120 @@
     "ai_resilience": 0.16,
     "accessibility": 0.12
   },
+  "national_snapshot": {
+    "scope": "All India",
+    "reference_period": "October 2026",
+    "short_period": "Oct 2026",
+    "updated_note": "Verified All-India October 2026 national snapshot across official MoSPI PLFS household survey, Naukri JobSpeak platform hiring index, and Jobspiq tech posting sample.",
+    "sources": {
+      "plfs": {
+        "id": "plfs",
+        "name": "MoSPI PLFS",
+        "full_name": "Ministry of Statistics & Programme Implementation — Periodic Labour Force Survey (PLFS)",
+        "period": "Oct 2026",
+        "reference_period": "October 2026",
+        "signal_type": "Official national household survey",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3",
+        "license": "Government of India / PIB Public Release"
+      },
+      "naukri": {
+        "id": "naukri",
+        "name": "Naukri JobSpeak",
+        "full_name": "Naukri JobSpeak White-Collar Hiring Index (Info Edge)",
+        "period": "Oct 2026",
+        "reference_period": "October 2026",
+        "signal_type": "Platform hiring index",
+        "url": "https://www.infoedgeindia.com/pdfs/News_Events_pdfs/Naukri-Jobspeak-October-2026.pdf",
+        "license": "Public Research Report Attribution"
+      },
+      "jobspiq": {
+        "id": "jobspiq",
+        "name": "Jobspiq",
+        "full_name": "Jobspiq State of Tech Hiring Report",
+        "period": "Oct 2026",
+        "reference_period": "October 2026",
+        "signal_type": "Share of posting sample",
+        "url": "https://jobspiq.in/blog/state-of-tech-hiring-2026-10",
+        "license": "Public Research Attribution"
+      }
+    },
+    "plfs": {
+      "scope": "All India",
+      "reference_period": "October 2026",
+      "unemployment_15plus_pct": 4.9,
+      "unemployment_sep_2026_pct": 5.0,
+      "unemployment_oct_2025_pct": 5.2,
+      "working_share_15plus_pct": 53.0,
+      "working_share_sep_2026_pct": 52.7,
+      "lfpr_15plus_pct": 55.7,
+      "youth_unemployment_15_29_pct": 14.7,
+      "youth_unemployment_rural_pct": 13.0,
+      "youth_unemployment_urban_pct": 18.3,
+      "unemployment_timeline": [
+        {
+          "label": "Oct 2025",
+          "value": 5.2
+        },
+        {
+          "label": "Sep 2026",
+          "value": 5.0
+        },
+        {
+          "label": "Oct 2026",
+          "value": 4.9
+        }
+      ]
+    },
+    "naukri_jobspeak": {
+      "label": "Naukri JobSpeak White-Collar Hiring Index",
+      "signal_type": "Platform hiring index",
+      "reference_period": "October 2026",
+      "index_value": 2836,
+      "yoy_pct": 14.0,
+      "mom_pct": -7.1,
+      "sector_yoy": [
+        {
+          "sector": "Automotive",
+          "yoy_pct": 36.0
+        },
+        {
+          "sector": "AI / ML",
+          "yoy_pct": 32.0
+        },
+        {
+          "sector": "Overall Index",
+          "yoy_pct": 14.0
+        },
+        {
+          "sector": "IT / Software Services",
+          "yoy_pct": 5.0
+        }
+      ]
+    },
+    "jobspiq_remote": {
+      "label": "Remote & Hybrid Tech Hiring",
+      "signal_type": "Share of posting sample",
+      "reference_period": "October 2026",
+      "sample_postings": 120670,
+      "fully_remote_pct": 12.0,
+      "hybrid_pct": 5.9,
+      "onsite_or_other_pct": 82.1
+    }
+  },
   "india_benchmarks": {
     "median_mid_lpa": 14.0,
     "avg_growth_pct": 19.1,
+    "plfs_unemp_15plus_pct": 4.9,
+    "plfs_working_share_15plus_pct": 53.0,
+    "plfs_lfpr_15plus_pct": 55.7,
+    "plfs_youth_unemp_15_29_pct": 14.7,
+    "plfs_youth_rural_pct": 13.0,
+    "plfs_youth_urban_pct": 18.3,
+    "naukri_jobspeak_index": 2836,
+    "naukri_jobspeak_yoy_pct": 14.0,
+    "jobspiq_remote_pct": 12.0,
+    "jobspiq_hybrid_pct": 5.9,
+    "jobspiq_sample_postings": 120670,
     "gdp_growth_pct": 7.57,
     "gdp_year": "2025",
     "ict_exports_pct": 48.6,
@@ -26,21 +139,35 @@
     "industry_share_pct": 25.82,
     "agri_share_pct": 41.63
   },
-  "live_postings_sampled": 616,
+  "live_postings_sampled": 617,
   "data_sources": [
     {
-      "name": "World Bank Open Data — India (IND) 10-Year Macro & Labor Indicators",
+      "name": "MoSPI Periodic Labour Force Survey (PLFS) — All-India Monthly Bulletin",
+      "vintage": "October 2026 (Official National Household Survey)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3",
+      "license": "Government of India / PIB Public Release",
+      "role": "Primary All-India ages 15+ unemployment (4.9%), share of people working (53.0%), labour force participation (55.7%), and ages 15–29 youth unemployment (14.7% overall; 13.0% rural vs 18.3% urban)."
+    },
+    {
+      "name": "Naukri JobSpeak — White-Collar Hiring Index",
+      "vintage": "October 2026 (Platform Hiring Index)",
+      "url": "https://www.infoedgeindia.com/pdfs/News_Events_pdfs/Naukri-Jobspeak-October-2026.pdf",
+      "license": "Public Research Report Attribution",
+      "role": "Platform hiring index (2,836 in Oct 2026; +14% YoY, -7.1% vs Sep) tracking formal white-collar recruitment across sectors (Automotive +36%, AI/ML +32%, IT/Software +5% YoY)."
+    },
+    {
+      "name": "Jobspiq — State of Tech Hiring India",
+      "vintage": "October 2026 (Share of 120,670 Posting Sample)",
+      "url": "https://jobspiq.in/blog/state-of-tech-hiring-2026-10",
+      "license": "Public Research Attribution",
+      "role": "Work-mode shares of a 120,670 tracked tech job posting sample (12.0% fully remote, 5.9% hybrid, 82.1% on-site/unspecified)."
+    },
+    {
+      "name": "World Bank Open Data — India (IND) 10-Year Structural Macro Context",
       "vintage": "Live API series through 2025",
       "url": "https://data.worldbank.org/country/india",
       "license": "CC BY 4.0",
-      "role": "Official 10-year India GDP growth, unemployment, youth unemployment, services/industry/agriculture workforce transition, female LFPR & ICT service export share."
-    },
-    {
-      "name": "MoSPI Periodic Labour Force Survey (PLFS), NASSCOM GCC & WEF Future of Jobs (India)",
-      "vintage": "2025–2026 India Country Releases",
-      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
-      "license": "Public Research Attribution",
-      "role": "India headline labor trends, 2,100+ Global Capability Centre (GCC) demand drivers, and India fastest-growing vs. automation-exposed role taxonomy."
+      "role": "Long-run 10-year context: India GDP growth, services/industry/agriculture workforce transition, female LFPR & ICT service export share."
     },
     {
       "name": "India Compensation Benchmarks (Michael Page India, AmbitionBox & Instahyre Synthesis)",
@@ -50,25 +177,11 @@
       "role": "Fresher (0–2y), Mid-Career (3–6y), and Senior (7+y) ₹ Lakhs Per Annum (LPA) ranges plus Product/GCC vs. IT Services pay differentials."
     },
     {
-      "name": "O*NET 31.0 Occupational Skills & Hot Technologies Database",
-      "vintage": "O*NET 31.0",
+      "name": "O*NET 31.0 Occupational Skills & BLS 2025–2035 Global Reference",
+      "vintage": "O*NET 31.0 · BLS 2025–2035",
       "url": "https://www.onetcenter.org/database.html",
-      "license": "CC BY 4.0",
-      "role": "Standardized core skills, Hot & In-Demand software stacks, emerging tasks, and work-activity exposure indices mapped onto Indian career roles."
-    },
-    {
-      "name": "U.S. BLS 2025–2035 Employment Projections (Global Structural Reference)",
-      "vintage": "2025–2035",
-      "url": "https://www.bls.gov/emp/tables.htm",
-      "license": "Public Domain",
-      "role": "Global 10-year trajectory benchmark and Table 1.12 economist AI/automation utilization notes cross-referenced per occupation."
-    },
-    {
-      "name": "Live Hiring Feeds (Remotive, Arbeitnow & optional Adzuna India API)",
-      "vintage": "Sampled 2026-11-26 (616 active postings)",
-      "url": "https://developer.adzuna.com/",
-      "license": "Public API Attribution",
-      "role": "Live skill demand buzz; supports automatic Adzuna India (`in`) live job counts & INR salary histograms via GitHub Secrets."
+      "license": "CC BY 4.0 / Public Domain",
+      "role": "Standardized skills, Hot & In-Demand software stacks, work-activity indices, and Table 1.12 AI utilization notes mapped onto Indian career roles."
     }
   ]
 }

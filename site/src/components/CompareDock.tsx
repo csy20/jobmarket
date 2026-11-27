@@ -33,7 +33,7 @@ export default function CompareDock({ catalog, base }: Props) {
   return (
     <aside
       aria-label="Active career comparison dock"
-      className="fixed bottom-3.5 left-1/2 z-40 w-[min(94vw,760px)] -translate-x-1/2 rounded-2xl border border-teal-600/35 bg-white/96 px-3.5 py-2.5 text-slate-900 shadow-[0_20px_50px_-14px_rgba(15,23,42,0.22)] backdrop-blur-xl"
+      className="fixed bottom-[68px] lg:bottom-4 left-1/2 z-40 w-[min(94vw,760px)] -translate-x-1/2 rounded-2xl border border-teal-600/35 bg-white/96 px-3.5 py-2.5 text-slate-900 shadow-[0_20px_50px_-14px_rgba(15,23,42,0.22)] backdrop-blur-xl"
     >
       <div className="flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 min-w-0">

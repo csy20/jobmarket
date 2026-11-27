@@ -421,3 +421,7 @@ dialog.quick-drawer::backdrop {
 input[type="range"] {
   accent-color: #0f766e;
 }
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

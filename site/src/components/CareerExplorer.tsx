@@ -54,7 +54,7 @@ export default function CareerExplorer({ catalog, base }: Props) {
     const counts = new Map<string, number>();
     catalog.forEach((c) => c.hiring_hubs.forEach((h) => counts.set(h, (counts.get(h) || 0) + 1)));
     return [
-      { value: 'ALL', label: 'All Hubs', count: catalog.length },
+      { value: 'ALL', label: 'All India', count: catalog.length },
       ...Array.from(counts.entries())
         .sort((a, b) => b[1] - a[1])
         .map(([k, count]) => ({ value: k, label: k, count })),

@@ -68,31 +68,35 @@ def fetch_india_macro() -> dict[str, Any]:
                     if attempt == 1:
                         print(f"[warn] World Bank IND {ind_id} failed: {exc}")
 
-    # Verified India structural highlights (explicitly attributed to MoSPI PLFS, NASSCOM/Zinnov, WEF)
+    # Verified All-India October 2026 structural highlights (strictly attributed with source & reference period)
     india_highlights = [
         {
-            "label": "India GCC Ecosystem",
-            "value": "2,100+",
-            "sub": "~$98B value · 1,200+ AI-first centres employing 2M+ talent",
-            "source": "NASSCOM / Zinnov GCC Report",
-        },
-        {
-            "label": "PLFS Unemployment (15+)",
+            "label": "All-India Unemployment (15+)",
             "value": "4.9%",
-            "sub": "Educated youth unemployment easing (~6.5%) with rising salaried share",
-            "source": "MoSPI PLFS (Govt. of India)",
+            "sub": "Down from 5.0% in Sep 2026 and 5.2% in Oct 2025 · All India household survey",
+            "source": "MoSPI PLFS · Oct 2026",
+            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3",
         },
         {
-            "label": "India Average Salary Hike",
-            "value": "8–12%",
-            "sub": "Product & GCC roles pay 1.5x–2.2x traditional IT services",
-            "source": "Michael Page India / AmbitionBox",
+            "label": "Share Working & LFPR (15+)",
+            "value": "53.0% / 55.7%",
+            "sub": "Working share up from 52.7% in Sep 2026 · Youth unemp (15–29): 14.7% (Rural 13.0% vs Urban 18.3%)",
+            "source": "MoSPI PLFS · Oct 2026",
+            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3",
         },
         {
-            "label": "WEF India Fastest-Growing",
-            "value": "AI, FinTech & EV",
-            "sub": "AI/ML, Big Data, Cybersecurity, FinTech & Green Energy lead net hiring",
-            "source": "WEF Future of Jobs (India)",
+            "label": "White-Collar Platform Hiring Index",
+            "value": "2,836 (+14% YoY)",
+            "sub": "Platform hiring index down 7.1% vs Sep · Auto +36%, AI/ML +32%, IT/Software +5% YoY",
+            "source": "Naukri JobSpeak · Oct 2026",
+            "url": "https://www.infoedgeindia.com/pdfs/News_Events_pdfs/Naukri-Jobspeak-October-2026.pdf",
+        },
+        {
+            "label": "Remote & Hybrid Tech Postings",
+            "value": "12.0% / 5.9%",
+            "sub": "12.0% fully remote & 5.9% hybrid — shares of 120,670 tracked tech postings sample",
+            "source": "Jobspiq · Oct 2026",
+            "url": "https://jobspiq.in/blog/state-of-tech-hiring-2026-10",
         },
     ]
 
