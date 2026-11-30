@@ -135,6 +135,7 @@ export interface SiteMeta {
   career_count: number;
   sector_count: number;
   hub_count: number;
+  isic_field_count?: number;
   default_weights: {
     growth: number;
     compensation: number;
@@ -157,6 +158,10 @@ export interface SiteMeta {
     jobspiq_remote_pct?: number;
     jobspiq_hybrid_pct?: number;
     jobspiq_sample_postings?: number;
+    ilo_total_employed_cr?: number;
+    plfs_total_employed_cr?: number;
+    plfs_national_mean_monthly_inr?: number;
+    plfs_national_median_monthly_inr?: number;
     gdp_growth_pct: number | null;
     gdp_year: string | null;
     ict_exports_pct: number | null;
@@ -181,4 +186,192 @@ export interface WeightConfig {
   momentum: number;
   ai_resilience: number;
   accessibility: number;
+}
+
+export interface FieldEmploymentRecord {
+  isic_code: string;
+  name: string;
+  short_name: string;
+  macro_group: 'Primary' | 'Industry' | 'Services' | string;
+  tracked_sector: string;
+  wealth_note: string;
+  plfs_employed_k: number;
+  plfs_employed_cr: number;
+  plfs_employed_lakhs: number;
+  ilo_scaled_employed_k: number;
+  ilo_scaled_employed_cr: number;
+  ilo_scaled_employed_lakhs: number;
+  workforce_share_pct: number;
+  employment_growth_since_2018_pct: number;
+  mean_monthly_inr: number;
+  median_monthly_inr: number;
+  mean_annual_lpa: number;
+  median_annual_lpa: number;
+  vs_national_median_x: number;
+  top_skew_ratio: number;
+  wage_growth_since_2018_pct: number;
+  formal_pct: number;
+  informal_pct: number;
+  salaried_pct: number;
+  employer_pct: number;
+  own_account_pct: number;
+  history: { year: string; plfs_lakhs: number; mean_monthly_inr: number }[];
+}
+
+export interface OccupationTierRecord {
+  isco_code: string;
+  title: string;
+  skill_band: string;
+  plfs_employed_cr: number;
+  ilo_scaled_employed_cr: number;
+  workforce_share_pct: number;
+  mean_monthly_inr: number;
+  median_monthly_inr: number;
+  mean_annual_lpa: number;
+}
+
+export interface RuralUrbanSectorRecord {
+  sector: string;
+  plfs_national_cr: number;
+  ilo_scaled_cr: number;
+  rural_pct: number;
+  urban_pct: number;
+}
+
+export interface GvaProductivitySector {
+  id: string;
+  name: string;
+  short_name: string;
+  isic_codes: string[];
+  gva_lakh_cr: number;
+  gva_fy25_lakh_cr: number;
+  gva_yoy_pct: number;
+  gva_share_pct: number;
+  workforce_share_pct: number;
+  plfs_employed_cr: number;
+  ilo_employed_cr: number;
+  gva_per_worker_lpa: number;
+  gva_per_worker_plfs_lpa: number;
+  output_to_jobs_ratio: number;
+  wealth_insight: string;
+}
+
+export interface SectorWealthSummary {
+  sector: string;
+  career_count: number;
+  avg_10yr_net_worth_lakh: number;
+  avg_10yr_inhand_lakh: number;
+  median_lpa_mid: number;
+  max_lpa_senior: number;
+  total_annual_hiring_k: number;
+  top_wealth_career: {
+    slug: string;
+    title: string;
+    lpa_senior: number;
+    ten_year_net_worth_lakh: number;
+  };
+  primary_engine: string;
+  equity_upside: string;
+  capital_required: string;
+  wealth_verdict: string;
+}
+
+export interface CareerWealthRanking {
+  slug: string;
+  title: string;
+  sector: string;
+  education_stream: string;
+  ai_category: string;
+  india_growth_pct: number;
+  annual_hiring_k: number;
+  lpa_entry: number;
+  lpa_mid: number;
+  lpa_senior: number;
+  gcc_premium: string;
+  ten_year_gross_lakh: number;
+  ten_year_inhand_lakh: number;
+  ten_year_net_worth_lakh: number;
+}
+
+export interface FieldWealthDataset {
+  generated_at: string;
+  scope: string;
+  reference_year: string;
+  base_growth_year: string;
+  sources: Record<
+    string,
+    {
+      id: string;
+      name: string;
+      full_name: string;
+      period: string;
+      signal_type: string;
+      url: string;
+      license: string;
+    }
+  >;
+  workforce_summary: {
+    plfs_total_employed_k: number;
+    plfs_total_employed_cr: number;
+    ilo_modelled_total_employed_k: number;
+    ilo_modelled_total_employed_cr: number;
+    pop_scale_factor: number;
+    national_mean_monthly_inr: number;
+    national_median_monthly_inr: number;
+    national_formal_pct: number;
+    national_informal_pct: number;
+    field_count: number;
+    overall_gva_per_worker_lpa: number;
+    methodology_note: string;
+  };
+  fields: FieldEmploymentRecord[];
+  occupations: OccupationTierRecord[];
+  rural_urban_sectors: RuralUrbanSectorRecord[];
+  mospi_gva_productivity: {
+    reference_period: string;
+    base_year: string;
+    total_nominal_gva_lakh_cr: number;
+    total_nominal_gdp_lakh_cr: number;
+    real_gdp_growth_pct: number;
+    methodology_note: string;
+    sectors: GvaProductivitySector[];
+  };
+  hurun_wealth_2026: {
+    edition: string;
+    threshold_label: string;
+    total_entrants_2026: number;
+    total_entrants_2025: number;
+    usd_billionaires_2026: number;
+    ai_debut_new_entrants: number;
+    takeaway: string;
+    top_verified_sectors: {
+      sector: string;
+      entrants_2026: number;
+      entrants_2025: number;
+      new_entrants_2026: number | null;
+      wealth_mechanism: string;
+      note: string;
+    }[];
+    other_major_wealth_engines: {
+      sector: string;
+      highlight: string;
+      wealth_mechanism: string;
+    }[];
+  };
+  nasscom_tech_benchmark: {
+    fy25_direct_tech_million: number;
+    fy26_projected_tech_million: number;
+    gcc_workforce_million: number;
+    active_gcc_centers: number;
+    revenue_usd_billion: number;
+    note: string;
+  };
+  wealth_model_defaults: {
+    savings_rate_pct: number;
+    cagr_pct: number;
+    horizon_years: number;
+    progression: string;
+  };
+  sector_wealth_summary: SectorWealthSummary[];
+  career_wealth_rankings: CareerWealthRanking[];
 }

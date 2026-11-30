@@ -539,11 +539,19 @@ export default function TrendsDashboard({ trends, skills, meta, base }: Props) {
 
       {/* 4. Hairline Bento Sector Benchmark */}
       <section className="cv-section space-y-3">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-            India Cross-Sector Benchmark
-          </span>
-          <h2 className="text-lg font-extrabold text-[var(--text-primary)]">Sector-Wise Opportunity &amp; ₹ LPA Median</h2>
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+              India Cross-Sector Benchmark
+            </span>
+            <h2 className="text-lg font-extrabold text-[var(--text-primary)]">Sector-Wise Opportunity &amp; ₹ LPA Median</h2>
+          </div>
+          <a
+            href={withBase('wealth/', base)}
+            className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition hover:border-teal-600"
+          >
+            See Full 20-Field Employment &amp; Wealth Atlas →
+          </a>
         </div>
         <div className="bento-hairline grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {(trends.sector_summary || []).map((sec: any) => (

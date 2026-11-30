@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkforceWealthDashboard from '../components/WorkforceWealthDashboard';
+import fieldWealth from '../data/field_wealth.json';
+import type { FieldWealthDataset } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+const fw = fieldWealth as FieldWealthDataset;
+---
+
+<BaseLayout
+  title="All-India Workforce by Field & Wealth Creation Intelligence"
+  description="How many people are employed in every Indian economic field (ILOSTAT / MoSPI PLFS 2025 across 20 ISIC Rev. 4 sectors) and which fields generate the most wealth (MoSPI FY26 GVA per worker, 10-year post-tax SIP compounding & Hurun India Rich List 2026)."
+  activeNav="wealth"
+>
+  <header class="stage-hero mb-6 p-5 sm:p-7">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono-code text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-teal-800 whitespace-nowrap">
+          <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+          All India · {fw.workforce_summary.field_count} Fields &amp; Wealth Atlas
+        </span>
+        <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          Where Indians Work &amp; Where{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-teal-700">Wealth</span> Is Built.
+        </h1>
+        <p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
+          Official headcounts across all <strong class="text-slate-950">{fw.workforce_summary.field_count} ISIC Rev. 4 fields</strong> (ILOSTAT / MoSPI PLFS {fw.reference_year}), paired with{' '}
+          <strong class="text-slate-950">MoSPI FY 2025–26 GVA per worker</strong>, an interactive <strong class="text-slate-950">10–15 year post-tax wealth compounder</strong>, and <strong class="text-slate-950">Hurun 2026</strong> ₹1,000 Cr+ sector data.
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 font-mono-code text-xs tabular-nums">
+        <div class="rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-center">
+          <div class="text-[9.5px] uppercase text-teal-700">Workforce</div>
+          <div class="text-base font-extrabold text-teal-900">{fw.workforce_summary.ilo_modelled_total_employed_cr} Cr</div>
+        </div>
+        <div class="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2 text-center">
+          <div class="text-[9.5px] uppercase text-orange-700">India GVA</div>
+          <div class="text-base font-extrabold text-orange-700">₹{fw.mospi_gva_productivity.total_nominal_gva_lakh_cr}L Cr</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <WorkforceWealthDashboard client:load data={fw} base={base} />
+</BaseLayout>

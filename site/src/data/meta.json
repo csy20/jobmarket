@@ -5,11 +5,12 @@
   "scope": "All India",
   "reference_period": "October 2026",
   "currency": "INR",
-  "generated_at": "2026-11-27T15:12:07.133074+00:00",
-  "snapshot_date": "2026-11-27",
+  "generated_at": "2026-11-30T16:27:06.391322+00:00",
+  "snapshot_date": "2026-11-30",
   "career_count": 69,
   "sector_count": 8,
   "hub_count": 7,
+  "isic_field_count": 20,
   "default_weights": {
     "growth": 0.28,
     "compensation": 0.24,
@@ -131,6 +132,10 @@
     "jobspiq_remote_pct": 12.0,
     "jobspiq_hybrid_pct": 5.9,
     "jobspiq_sample_postings": 120670,
+    "ilo_total_employed_cr": 59.16,
+    "plfs_total_employed_cr": 47.66,
+    "plfs_national_mean_monthly_inr": 22220,
+    "plfs_national_median_monthly_inr": 15000,
     "gdp_growth_pct": 7.57,
     "gdp_year": "2025",
     "ict_exports_pct": 48.6,
@@ -139,7 +144,7 @@
     "industry_share_pct": 25.82,
     "agri_share_pct": 41.63
   },
-  "live_postings_sampled": 617,
+  "live_postings_sampled": 615,
   "data_sources": [
     {
       "name": "MoSPI Periodic Labour Force Survey (PLFS) — All-India Monthly Bulletin",
@@ -147,6 +152,27 @@
       "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336905&lang=1&reg=3",
       "license": "Government of India / PIB Public Release",
       "role": "Primary All-India ages 15+ unemployment (4.9%), share of people working (53.0%), labour force participation (55.7%), and ages 15–29 youth unemployment (14.7% overall; 13.0% rural vs 18.3% urban)."
+    },
+    {
+      "name": "ILOSTAT Open Data — India PLFS Microdata & ILO Modelled Estimates",
+      "vintage": "2025 (20 ISIC Rev. 4 Fields & 9 ISCO-08 Tiers)",
+      "url": "https://ilostat.ilo.org/data/country-profiles/?ref_area=IND",
+      "license": "CC BY 4.0 / ILOSTAT Open Data",
+      "role": "Live REST API series giving exact India employment headcounts (47.66 Cr PLFS / 59.16 Cr ILO-calibrated), mean & median monthly INR wages, formality rates, and employer/salaried mix across all 20 economic fields."
+    },
+    {
+      "name": "MoSPI National Accounts — Annual GVA by Economic Activity (Base 2022–23)",
+      "vintage": "FY 2025–26 Provisional Estimates (₹314.87 Lakh Cr Nominal GVA)",
+      "url": "https://www.mospi.gov.in/",
+      "license": "Government of India / PIB Public Release",
+      "role": "Official sector-wise Gross Value Added (Current Prices) paired with workforce shares to compute macro economic output (wealth created) per worker across 8 national account sectors."
+    },
+    {
+      "name": "M3M Hurun India Rich List 2026 & NASSCOM Strategic Review",
+      "vintage": "2026 (1,810 ₹1,000 Cr+ Entrants · 6.0M Tech Workforce)",
+      "url": "https://www.hurunindia.com/",
+      "license": "Public Research Attribution",
+      "role": "Ultra-wealth promoter/founder sector census (Industrial Products 166, Chemicals 142, Pharma 136, plus AI/Software/FinTech) and NASSCOM direct IT & GCC headcount benchmarks."
     },
     {
       "name": "Naukri JobSpeak — White-Collar Hiring Index",

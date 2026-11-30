@@ -1,0 +1,194 @@
+# Verified All-India Macro Economic Output (GVA) & Wealth-Creation Benchmarks
+# Combined with live ILOSTAT / MoSPI PLFS 2025 employment & earnings series in run_pipeline.py
+
+sources:
+  ilostat_plfs:
+    id: "ilostat_plfs"
+    name: "ILOSTAT / MoSPI PLFS Microdata"
+    full_name: "ILOSTAT Open Data — India Periodic Labour Force Survey (ISIC Rev. 4 & ISCO-08)"
+    period: "2025 (2018–2025 Series)"
+    signal_type: "Official national labour force microdata"
+    url: "https://ilostat.ilo.org/data/country-profiles/?ref_area=IND"
+    license: "CC BY 4.0 / ILOSTAT Open Data"
+  mospi_gva:
+    id: "mospi_gva"
+    name: "MoSPI National Accounts"
+    full_name: "MoSPI Provisional Estimates of Annual GDP & GVA at Basic Prices (Base Year 2022–23)"
+    period: "FY 2025–26 PE"
+    signal_type: "Official national accounts (Current Prices)"
+    url: "https://www.mospi.gov.in/"
+    license: "Government of India / PIB Public Release"
+  hurun_2026:
+    id: "hurun_2026"
+    name: "M3M Hurun India Rich List"
+    full_name: "M3M Hurun India Rich List 2026 (15th Edition — ₹1,000 Cr+ Wealth Threshold)"
+    period: "2026"
+    signal_type: "Ultra-high-net-worth promoter & founder census"
+    url: "https://www.hurunindia.com/"
+    license: "Public Research Attribution"
+  nasscom_2026:
+    id: "nasscom_2026"
+    name: "NASSCOM Strategic Review"
+    full_name: "NASSCOM India Technology Sector Strategic Review (Direct Tech & GCC Workforce)"
+    period: "FY 2025–26"
+    signal_type: "Industry association headcount benchmark"
+    url: "https://nasscom.in/"
+    license: "Public Research Attribution"
+
+# Official MoSPI FY 2025-26 PE Nominal GVA at Basic Prices (Current Prices, Base Year 2022-23)
+# Total Nominal GVA = ₹314.87 Lakh Crore (Nominal GDP = ₹346.36 Lakh Crore; Real GDP growth = 7.7%)
+mospi_gva_fy26:
+  reference_period: "FY 2025–26 (Provisional Estimates)"
+  base_year: "2022–23"
+  total_nominal_gva_lakh_cr: 314.87
+  total_nominal_gdp_lakh_cr: 346.36
+  real_gdp_growth_pct: 7.7
+  methodology_note: "MoSPI FY 2025–26 PE Nominal GVA (₹314.87 Lakh Cr) paired with ILOSTAT 2025 population-calibrated India workforce (59.16 Cr) to derive exact macro economic output (GVA) per worker across all 8 national account sectors."
+  sectors:
+    - id: "fin_it_re_prof"
+      name: "Financial Services, Real Estate, IT & Professional Services"
+      short_name: "Finance, IT, Real Estate & Prof."
+      gva_lakh_cr: 85.12
+      gva_fy25_lakh_cr: 75.49
+      isic_codes: ["J", "K", "L", "M", "N"]
+      wealth_insight: "Produces 27.0% of India's entire economic output with only ~5% of India's workers—the single highest concentration of value per worker in the non-extractive economy."
+    - id: "agri"
+      name: "Agriculture, Livestock, Forestry & Fishing"
+      short_name: "Agriculture & Allied"
+      gva_lakh_cr: 56.65
+      gva_fy25_lakh_cr: 55.90
+      isic_codes: ["A"]
+      wealth_insight: "Generates 18.0% of national GVA spread across 41.5% of India's workforce—explaining why moving out of subsistence farming into skilled services or manufacturing drives India's biggest income jump."
+    - id: "manufacturing"
+      name: "Manufacturing"
+      short_name: "Manufacturing"
+      gva_lakh_cr: 46.62
+      gva_fy25_lakh_cr: 41.79
+      isic_codes: ["C"]
+      wealth_insight: "14.8% of GVA from 12.5% of workers—steady middle-tier GVA per worker, but factory promoters & industrial suppliers top India's ₹1,000 Cr+ rich list."
+    - id: "trade_hotels_transport"
+      name: "Trade, Hotels, Transport & Broadcasting"
+      short_name: "Trade, Hotels & Transport"
+      gva_lakh_cr: 44.92
+      gva_fy25_lakh_cr: 39.98
+      isic_codes: ["G", "H", "I"]
+      wealth_insight: "14.3% of GVA from 18.0% of workers; fragmented retail and transport keep average worker output modest while scaled logistics & quick-commerce networks capture outsized margins."
+    - id: "public_edu_health_other"
+      name: "Public Admin, Defence, Education, Health & Other Services"
+      short_name: "Govt, Education & Health"
+      gva_lakh_cr: 40.81
+      gva_fy25_lakh_cr: 37.11
+      isic_codes: ["O", "P", "Q", "R", "S", "T"]
+      wealth_insight: "13.0% of GVA from 10.1% of workers; mixes India's most formal salaried public jobs (₹32.5K median) with informal personal & domestic services."
+    - id: "construction"
+      name: "Construction"
+      short_name: "Construction"
+      gva_lakh_cr: 26.55
+      gva_fy25_lakh_cr: 24.49
+      isic_codes: ["F"]
+      wealth_insight: "8.4% of GVA from 11.8% of workers; huge absorber of rural labour transitioning off farms, with wealth concentrated in infra EPC contractors and developers."
+    - id: "utilities"
+      name: "Electricity, Gas, Water & Utilities"
+      short_name: "Energy & Utilities"
+      gva_lakh_cr: 8.21
+      gva_fy25_lakh_cr: 8.06
+      isic_codes: ["D", "E"]
+      wealth_insight: "Capital-intensive infrastructure generating 2.6% of GVA from just 0.7% of workers—very high output per worker and strong formality."
+    - id: "mining"
+      name: "Mining & Quarrying"
+      short_name: "Mining & Quarrying"
+      gva_lakh_cr: 5.98
+      gva_fy25_lakh_cr: 5.73
+      isic_codes: ["B"]
+      wealth_insight: "Resource extraction generates 1.9% of GVA with just 0.3% of India's workforce—highest raw GVA per worker due to capital and mineral rents."
+
+# Verified Ultra-Wealth Creation (Business / Promoter / Founder Equity) — M3M Hurun India Rich List 2026 & 2025
+hurun_wealth_2026:
+  edition: "M3M Hurun India Rich List 2026 (15th Edition)"
+  threshold_label: "₹1,000 Cr+ Net Worth"
+  total_entrants_2026: 1810
+  total_entrants_2025: 1687
+  usd_billionaires_2026: 391
+  ai_debut_new_entrants: 19
+  takeaway: "High salaries build ₹1 Cr–₹10 Cr net worth reliably, whereas ₹1,000 Cr+ fortunes overwhelmingly come from equity ownership in Industrial Manufacturing, Chemicals, Pharmaceuticals, Tech/AI, and Financial Services."
+  top_verified_sectors:
+    - sector: "Industrial Products"
+      entrants_2026: 166
+      entrants_2025: 132
+      new_entrants_2026: 44
+      wealth_mechanism: "Promoter equity in capital goods, electricals, cables, EPC & Make-in-India manufacturing"
+      note: "#1 largest sector on the 2026 Rich List (+44 new entrants—highest of any industry)"
+    - sector: "Chemicals & Petrochemicals"
+      entrants_2026: 142
+      entrants_2025: 125
+      new_entrants_2026: null
+      wealth_mechanism: "Specialty chemicals, agrochemicals, industrial inputs & global export scale"
+      note: "#2 wealth-creator sector with high export margins & China+1 tailwinds"
+    - sector: "Pharmaceuticals"
+      entrants_2026: 136
+      entrants_2025: 137
+      new_entrants_2026: null
+      wealth_mechanism: "Generics, vaccines, APIs & global USFDA-compliant drug manufacturing"
+      note: "Top-3 mainstay powering India's global pharma export champions"
+  other_major_wealth_engines:
+    - sector: "Software, Cloud & AI"
+      highlight: "110 listers in 2025; standalone AI sector debuted in 2026 with 19 new ₹1,000 Cr+ entrants"
+      wealth_mechanism: "Global B2B SaaS, IT services & AI founder equity + early-employee ESOP liquidity"
+    - sector: "Financial Services & FinTech"
+      highlight: "20+ new entrants in 2025; fastest domestic capital-markets wealth compounding"
+      wealth_mechanism: "Private banks, discount broking, AMC/PMS funds, NBFCs & FinTech platforms"
+    - sector: "Real Estate & Construction"
+      highlight: "Highest employer density (8.9%) in PLFS; urban luxury & Grade-A commercial boom"
+      wealth_mechanism: "Land-bank appreciation, residential developers & REIT/commercial leasing"
+
+# Verified NASSCOM Technology & GCC Headcount Benchmark (FY 2025-26)
+nasscom_tech_benchmark:
+  fy25_direct_tech_million: 5.8
+  fy26_projected_tech_million: 6.0
+  gcc_workforce_million: 1.9
+  active_gcc_centers: 1760
+  revenue_usd_billion: 300
+  note: "Direct tech employment (~58–60 Lakh) sits inside ISIC Section J (67.5L PLFS / 83.7L ILO-scaled, which also includes telecom & media)."
+
+# Wealth-Creation Mechanics Mapped to jobmarket's 8 Tracked Career Sectors
+sector_wealth_mechanics:
+  "AI, Software & GCC Tech":
+    primary_engine: "High Salaried Base + RSUs / ESOPs"
+    equity_upside: "Very High"
+    capital_required: "Low (Skill-first)"
+    wealth_verdict: "Fastest salaried wealth engine in India for first-generation earners—compounding ₹18L–₹55L+ CTC plus public-company RSUs or startup ESOPs without needing family capital."
+  "BFSI, FinTech & Legal":
+    primary_engine: "High Cash Bonus (30–100%) + Partner / Fund Carry"
+    equity_upside: "Very High"
+    capital_required: "Low–Medium (CA / MBA / Law)"
+    wealth_verdict: "Highest top-end cash + bonus ceiling in India across Investment Banking, Quant Trading, Private Equity, Corporate Law Partners & Senior CAs."
+  "Healthcare, Pharma & Biotech":
+    primary_engine: "Specialist Clinical Practice + Pharma Business Equity"
+    equity_upside: "High (Long Horizon)"
+    capital_required: "High Time / Clinic Capital"
+    wealth_verdict: "Slowest initial ramp (MBBS + MD/MS), but near-recession-proof senior earnings (₹60L–₹1.5Cr+) plus clinic/hospital ownership & #3 rank on Hurun's Rich List."
+  "Semiconductors, EV & Deep-Tech":
+    primary_engine: "Global Chip RSUs + Industrial / Deep-Tech Equity"
+    equity_upside: "High"
+    capital_required: "Low (Salaried) / High (Founding)"
+    wealth_verdict: "Global semiconductor GCCs (Nvidia, Qualcomm, AMD) offer tech-level RSUs with lower saturation; manufacturing founders lead Hurun 2026 Industrial Products wealth."
+  "Product, Design & Digital Growth":
+    primary_engine: "Uncapped SaaS OTE Commissions + Product ESOPs"
+    equity_upside: "High"
+    capital_required: "Low (Any Graduate / MBA)"
+    wealth_verdict: "Strongest non-coding wealth path: B2B Enterprise SaaS Sales, Tech Product Management & Strategy Consulting regularly clear ₹40L–₹75L+ senior comp."
+  "Clean Energy & Infra":
+    primary_engine: "EPC Project Leadership + Infrastructure / Developer Equity"
+    equity_upside: "Medium–High"
+    capital_required: "Low (Salaried) / High (EPC/Asset)"
+    wealth_verdict: "Moderate salaried start (₹4L–₹15L) that scales sharply for BESS/Solar EPC heads, ESG partners, and chemical/energy infrastructure founders."
+  "Modern Skilled Trades":
+    primary_engine: "Aviation Captain Pay OR Independent Contracting Business"
+    equity_upside: "Medium (Bimodal)"
+    capital_required: "High (Pilot CPL) / Low (ITI + Firm)"
+    wealth_verdict: "Commercial Airline Pilots rank #1 in salaried senior CTC (₹85L+), while ITI/Diploma specialists build wealth fastest by scaling licensed solar/EV/HVAC contracting firms."
+  "BPO & Traditional Ops (Watchlist)":
+    primary_engine: "Flat Salaried Pay (High Automation Headwind)"
+    equity_upside: "Low"
+    capital_required: "Low"
+    wealth_verdict: "Routine BPO, manual QA & clerical pay compresses under AI—highest wealth ROI comes from pivoting into Analytics, SaaS Customer Success, or SAP/FP&A."

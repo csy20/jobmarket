@@ -107,6 +107,51 @@ export function formatINRExact(rs: number): string {
   return `₹${Math.round(rs).toLocaleString('en-IN')}`;
 }
 
+export function formatPeopleIndian(thousands: number): string {
+  const crores = thousands / 10_000;
+  if (crores >= 1) {
+    return `${crores.toFixed(crores >= 10 ? 1 : 2)} Cr`;
+  }
+  const lakhs = thousands / 100;
+  return `${lakhs.toFixed(1)} L`;
+}
+
+export function formatWealthLakhs(lakhs: number): string {
+  if (lakhs >= 100) {
+    return `₹${(lakhs / 100).toFixed(2)} Cr`;
+  }
+  return `₹${Math.round(lakhs * 10) / 10}L`;
+}
+
+export function simulateCareerWealth(
+  lpaEntry: number,
+  lpaMid: number,
+  lpaSenior: number,
+  savingsRatePct: number,
+  cagrPct: number,
+  horizonYears = 10
+): { grossLakh: number; inHandLakh: number; netWorthLakh: number } {
+  const sRate = Math.max(0.05, Math.min(0.8, savingsRatePct / 100));
+  const cagr = Math.max(0, Math.min(0.25, cagrPct / 100));
+  let gross = 0;
+  let inHand = 0;
+  let corpus = 0;
+
+  for (let yr = 1; yr <= horizonYears; yr++) {
+    const ctc = yr <= 2 ? lpaEntry : yr <= 6 ? lpaMid : lpaSenior;
+    gross += ctc;
+    const annualInHandLakh = estimateIndiaInHand(ctc).annualInHandRs / 100_000;
+    inHand += annualInHandLakh;
+    corpus = (corpus + annualInHandLakh * sRate) * (1 + cagr);
+  }
+
+  return {
+    grossLakh: Math.round(gross * 10) / 10,
+    inHandLakh: Math.round(inHand * 10) / 10,
+    netWorthLakh: Math.round(corpus * 10) / 10,
+  };
+}
+
 export function computeWeightedOpportunity(scores: CareerScores, weights: WeightConfig): number {
   const total =
     weights.growth +

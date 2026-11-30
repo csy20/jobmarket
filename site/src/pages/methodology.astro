@@ -22,35 +22,61 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     </header>
 
     <section class="surface-card p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-[var(--text-primary)]">1. Verified October 2026 National Snapshot — How to Read Each Signal</h2>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
-        <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4 space-y-1.5">
-          <div class="font-mono-code text-[10px] font-bold uppercase text-teal-800">Official Household Survey</div>
-          <div class="font-bold text-slate-950">MoSPI PLFS · Oct 2026</div>
-          <p class="leading-relaxed text-slate-600">
-            All-India ages 15+ unemployment (<strong>4.9%</strong>), working share (<strong>53.0%</strong>), LFPR (<strong>55.7%</strong>), and ages 15–29 youth unemployment (<strong>14.7%</strong> overall; <strong>13.0%</strong> rural vs. <strong>18.3%</strong> urban).
-          </p>
-          <a href={meta.national_snapshot.sources.plfs.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-teal-700 hover:underline">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-[var(--text-primary)]">1. Verified All-India Primary Signals — How to Read Each Pillar</h2>
+        <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono-code text-[10.5px] font-bold text-slate-600">
+          4 Core Pillars
+        </span>
+      </div>
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 text-xs">
+        <div class="flex flex-col justify-between rounded-xl border border-teal-200 bg-teal-50/45 p-4 space-y-3">
+          <div class="space-y-1.5">
+            <div class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-teal-800">Official Household Survey</div>
+            <div class="font-display font-extrabold text-sm text-slate-950">MoSPI PLFS · Oct 2026</div>
+            <p class="leading-relaxed text-slate-600">
+              All-India ages 15+ unemployment (<strong>4.9%</strong>), working share (<strong>53.0%</strong>), LFPR (<strong>55.7%</strong>), and ages 15–29 youth unemployment (<strong>14.7%</strong> overall; <strong>13.0%</strong> rural vs. <strong>18.3%</strong> urban).
+            </p>
+          </div>
+          <a href={meta.national_snapshot.sources.plfs.url} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 font-bold text-teal-700 hover:underline">
             PIB Press Release ↗
           </a>
         </div>
-        <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-4 space-y-1.5">
-          <div class="font-mono-code text-[10px] font-bold uppercase text-orange-700">Platform Hiring Index</div>
-          <div class="font-bold text-slate-950">Naukri JobSpeak · Oct 2026</div>
-          <p class="leading-relaxed text-slate-600">
-            White-collar recruitment activity index (<strong>2,836</strong>; +14% YoY, -7.1% vs Sep) with sector movers (Automotive +36%, AI/ML +32%, IT/Software +5% YoY). Tracks formal portal demand, not total national jobs.
-          </p>
-          <a href={meta.national_snapshot.sources.naukri.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-orange-700 hover:underline">
+
+        <div class="flex flex-col justify-between rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+          <div class="space-y-1.5">
+            <div class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-800">20-Field Workforce &amp; GVA</div>
+            <div class="font-display font-extrabold text-sm text-slate-950">ILOSTAT PLFS 2025 &amp; MoSPI FY26 GVA</div>
+            <p class="leading-relaxed text-slate-600">
+              Live REST API employment &amp; monthly ₹ earnings across all <strong>20 ISIC Rev. 4 fields</strong> (<strong>59.16 Cr</strong> ILO / <strong>47.66 Cr</strong> PLFS) paired with <strong>₹314.87 Lakh Cr</strong> MoSPI FY26 Nominal GVA.
+            </p>
+          </div>
+          <a href={href('wealth/')} class="inline-flex w-fit items-center gap-1 font-bold text-emerald-800 hover:underline">
+            Explore Workforce &amp; Wealth Atlas →
+          </a>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-xl border border-orange-200 bg-orange-50/45 p-4 space-y-3">
+          <div class="space-y-1.5">
+            <div class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-orange-700">Platform Hiring Index</div>
+            <div class="font-display font-extrabold text-sm text-slate-950">Naukri JobSpeak · Oct 2026</div>
+            <p class="leading-relaxed text-slate-600">
+              White-collar recruitment activity index (<strong>2,836</strong>; +14% YoY, -7.1% vs Sep) with sector movers (Automotive +36%, AI/ML +32%, IT/Software +5% YoY). Tracks formal portal demand, not total national jobs.
+            </p>
+          </div>
+          <a href={meta.national_snapshot.sources.naukri.url} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 font-bold text-orange-700 hover:underline">
             JobSpeak Oct 2026 PDF ↗
           </a>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-sky-50/50 p-4 space-y-1.5">
-          <div class="font-mono-code text-[10px] font-bold uppercase text-sky-800">Share of Posting Sample</div>
-          <div class="font-bold text-slate-950">Jobspiq · Oct 2026</div>
-          <p class="leading-relaxed text-slate-600">
-            <strong>12.0%</strong> fully remote and <strong>5.9%</strong> hybrid shares measured specifically across Jobspiq&apos;s sample of <strong>120,670</strong> tracked tech postings.
-          </p>
-          <a href={meta.national_snapshot.sources.jobspiq.url} target="_blank" rel="noopener noreferrer" class="inline-block font-bold text-sky-800 hover:underline">
+
+        <div class="flex flex-col justify-between rounded-xl border border-sky-200 bg-sky-50/45 p-4 space-y-3">
+          <div class="space-y-1.5">
+            <div class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-sky-800">Share of Posting Sample</div>
+            <div class="font-display font-extrabold text-sm text-slate-950">Jobspiq · Oct 2026</div>
+            <p class="leading-relaxed text-slate-600">
+              <strong>12.0%</strong> fully remote and <strong>5.9%</strong> hybrid shares measured specifically across Jobspiq&apos;s sample of <strong>120,670</strong> tracked tech postings.
+            </p>
+          </div>
+          <a href={meta.national_snapshot.sources.jobspiq.url} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 font-bold text-sky-800 hover:underline">
             Jobspiq Oct 2026 Report ↗
           </a>
         </div>
@@ -116,6 +142,9 @@ const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replac
     <section class="surface-card p-6 space-y-3">
       <h2 class="text-lg font-extrabold text-[var(--text-primary)]">5. Open JSON Downloads</h2>
       <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+        <a href={href('data/field_wealth.json')} target="_blank" class="rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-teal-800 hover:border-teal-600">
+          field_wealth.json (20 ISIC Fields + MoSPI GVA + Hurun 2026) ↗
+        </a>
         <a href={href('data/catalog.json')} target="_blank" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 hover:border-[var(--accent-primary)]">
           catalog.json ({meta.career_count} India careers) ↗
         </a>

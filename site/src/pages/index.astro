@@ -53,11 +53,17 @@ const podium = [
 
         <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center pt-0.5">
           <a
+            href={href('wealth/')}
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 sm:px-5 sm:py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-teal-800"
+          >
+            <span>Workforce &amp; Wealth Atlas</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
             href={href('pivot/')}
-            class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 sm:px-5 sm:py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-teal-800"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-xs font-bold text-slate-900 shadow-2xs transition hover:border-teal-600 hover:text-teal-800"
           >
             <span>Find My Pivot</span>
-            <span aria-hidden="true">→</span>
           </a>
           <a
             href={href('trends/')}

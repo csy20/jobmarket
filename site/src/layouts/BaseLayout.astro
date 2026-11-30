@@ -9,12 +9,12 @@ import type { IndiaCareer } from '../lib/types';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'explore' | 'trends' | 'compare' | 'pivot' | 'methodology';
+  activeNav?: 'home' | 'explore' | 'wealth' | 'trends' | 'compare' | 'pivot' | 'methodology';
 }
 
 const {
   title,
-  description = 'jobmarket.site — Verified All-India job market intelligence (October 2026 PLFS, Naukri JobSpeak platform hiring index, Jobspiq remote tech posting shares) plus 69 Indian career ₹ LPA ladders & skill pivots.',
+  description = 'jobmarket.site — Verified All-India job market intelligence (October 2026 PLFS, ILOSTAT 20-field employment & earnings, MoSPI GVA per worker, Naukri JobSpeak & 69 Indian career ₹ LPA ladders).',
   activeNav = 'home',
 } = Astro.props;
 
@@ -22,12 +22,13 @@ const base = import.meta.env.BASE_URL;
 const href = (p: string) => `${base.endsWith('/') ? base : `${base}/`}${p.replace(/^\//, '')}`;
 
 const desktopNav = [
-  { id: 'home', label: 'All India Pulse', path: '' },
-  { id: 'explore', label: 'Explore Roles', path: 'explore/' },
-  { id: 'trends', label: 'India Map & Macro', path: 'trends/' },
+  { id: 'home', label: 'Pulse', path: '' },
+  { id: 'explore', label: 'Explore', path: 'explore/' },
+  { id: 'wealth', label: 'Wealth Atlas', path: 'wealth/' },
+  { id: 'trends', label: 'India Map', path: 'trends/' },
   { id: 'compare', label: 'Compare', path: 'compare/' },
-  { id: 'pivot', label: 'Pivot Finder', path: 'pivot/' },
-  { id: 'methodology', label: 'Data & Sources', path: 'methodology/' },
+  { id: 'pivot', label: 'Pivot', path: 'pivot/' },
+  { id: 'methodology', label: 'Sources', path: 'methodology/' },
 ];
 
 const mobileNav = [
@@ -163,10 +164,21 @@ const connectedSites = [
           })}
         </nav>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a
+            href={href('wealth/')}
+            class:list={[
+              'lg:hidden inline-flex h-8 items-center rounded-lg border px-2.5 text-[11px] font-bold transition whitespace-nowrap',
+              activeNav === 'wealth'
+                ? 'border-teal-600 bg-teal-50 text-teal-800'
+                : 'border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-600',
+            ]}
+          >
+            Wealth
+          </a>
           <a
             href={href('methodology/')}
-            class="lg:hidden inline-flex h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
+            class="lg:hidden inline-flex h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 whitespace-nowrap"
           >
             Sources
           </a>
@@ -174,14 +186,15 @@ const connectedSites = [
             type="button"
             data-open-search
             aria-label="Search roles, hubs, and skills"
-            class="inline-flex h-8 sm:h-9 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/75 px-2.5 sm:px-3 text-xs font-semibold text-slate-600 shadow-2xs transition hover:border-teal-600 hover:bg-white hover:text-slate-950 cursor-pointer"
+            class="inline-flex h-8 sm:h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-50/80 px-2.5 sm:px-3 text-xs font-semibold text-slate-600 shadow-2xs transition hover:border-teal-600 hover:bg-white hover:text-slate-950 cursor-pointer"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" class="text-slate-500">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" class="text-slate-500 shrink-0">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
-            <span class="hidden sm:inline">Search {meta.career_count} roles...</span>
-            <kbd class="hidden xl:inline rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 shadow-2xs">
+            <span class="hidden sm:inline xl:hidden">Search</span>
+            <span class="hidden xl:inline">Search {meta.career_count} roles</span>
+            <kbd class="hidden md:inline rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 shadow-2xs">
               ⌘K
             </kbd>
           </button>
