@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T16:27:06.391322+00:00",
+  "generated_at": "2026-11-30T18:54:59.981248+00:00",
   "india_gdp_growth_pct": 7.57,
   "india_unemployment_ilo_pct": 4.22,
   "live_postings_sampled": 615,
@@ -31,18 +31,13 @@
       "lpa_mid": 16.5
     },
     {
-      "slug": "b2b-enterprise-saas-sales",
-      "score": 79.0,
-      "lpa_mid": 18.0
-    },
-    {
       "slug": "vlsi-semiconductor-engineer",
-      "score": 78.9,
+      "score": 80.1,
       "lpa_mid": 18.0
     },
     {
-      "slug": "cloud-devops-sre",
-      "score": 76.9,
+      "slug": "b2b-enterprise-saas-sales",
+      "score": 78.7,
       "lpa_mid": 18.0
     },
     {
@@ -51,8 +46,13 @@
       "lpa_mid": 38.0
     },
     {
+      "slug": "cloud-devops-sre",
+      "score": 76.6,
+      "lpa_mid": 18.0
+    },
+    {
       "slug": "ev-battery-powertrain-engineer",
-      "score": 75.2,
+      "score": 74.6,
       "lpa_mid": 15.0
     }
   ]
