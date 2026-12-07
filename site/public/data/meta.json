@@ -5,8 +5,8 @@
   "scope": "All India",
   "reference_period": "October 2026",
   "currency": "INR",
-  "generated_at": "2026-11-30T18:54:59.981248+00:00",
-  "snapshot_date": "2026-11-30",
+  "generated_at": "2026-12-07T18:58:12.053259+00:00",
+  "snapshot_date": "2026-12-07",
   "career_count": 69,
   "sector_count": 8,
   "hub_count": 7,
@@ -132,7 +132,7 @@
     "jobspiq_remote_pct": 12.0,
     "jobspiq_hybrid_pct": 5.9,
     "jobspiq_sample_postings": 120670,
-    "ilo_total_employed_cr": 59.16,
+    "ilo_total_employed_cr": 60.5,
     "plfs_total_employed_cr": 47.66,
     "plfs_national_mean_monthly_inr": 22220,
     "plfs_national_median_monthly_inr": 15000,
@@ -144,7 +144,7 @@
     "industry_share_pct": 25.82,
     "agri_share_pct": 41.63
   },
-  "live_postings_sampled": 615,
+  "live_postings_sampled": 614,
   "data_sources": [
     {
       "name": "MoSPI Periodic Labour Force Survey (PLFS) — All-India Monthly Bulletin",

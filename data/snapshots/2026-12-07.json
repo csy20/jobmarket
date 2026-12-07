@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T18:58:12.053259+00:00",
+  "india_gdp_growth_pct": 7.57,
+  "india_unemployment_ilo_pct": 4.22,
+  "live_postings_sampled": 614,
+  "top_10_india_careers": [
+    {
+      "slug": "ai-ml-engineer",
+      "score": 87.4,
+      "lpa_mid": 22.0
+    },
+    {
+      "slug": "genai-llm-engineer",
+      "score": 83.9,
+      "lpa_mid": 26.0
+    },
+    {
+      "slug": "data-scientist",
+      "score": 83.3,
+      "lpa_mid": 18.5
+    },
+    {
+      "slug": "data-engineer",
+      "score": 80.2,
+      "lpa_mid": 17.5
+    },
+    {
+      "slug": "cybersecurity-analyst",
+      "score": 80.2,
+      "lpa_mid": 16.5
+    },
+    {
+      "slug": "vlsi-semiconductor-engineer",
+      "score": 80.1,
+      "lpa_mid": 18.0
+    },
+    {
+      "slug": "b2b-enterprise-saas-sales",
+      "score": 78.4,
+      "lpa_mid": 18.0
+    },
+    {
+      "slug": "cloud-devops-sre",
+      "score": 76.9,
+      "lpa_mid": 18.0
+    },
+    {
+      "slug": "commercial-airline-pilot",
+      "score": 76.1,
+      "lpa_mid": 38.0
+    },
+    {
+      "slug": "ev-battery-powertrain-engineer",
+      "score": 75.2,
+      "lpa_mid": 15.0
+    }
+  ]
+}
