@@ -5,8 +5,8 @@
   "scope": "All India",
   "reference_period": "October 2026",
   "currency": "INR",
-  "generated_at": "2026-12-07T18:58:12.053259+00:00",
-  "snapshot_date": "2026-12-07",
+  "generated_at": "2026-12-15T01:18:19.106539+00:00",
+  "snapshot_date": "2026-12-15",
   "career_count": 69,
   "sector_count": 8,
   "hub_count": 7,
@@ -144,7 +144,7 @@
     "industry_share_pct": 25.82,
     "agri_share_pct": 41.63
   },
-  "live_postings_sampled": 614,
+  "live_postings_sampled": 612,
   "data_sources": [
     {
       "name": "MoSPI Periodic Labour Force Survey (PLFS) — All-India Monthly Bulletin",
